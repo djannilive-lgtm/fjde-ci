@@ -624,6 +624,8 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .mosaic4.two .m-wide{aspect-ratio:16/9}
 
 .equi{background:var(--surface);border-top:1px solid var(--line)}
+.equi .evt-feature{align-items:start}
+@media (min-width:901px){.equi .carousel{position:sticky;top:96px}}
 .mosaic4.sq button{aspect-ratio:1/1}
 .mosaic4.sq .m-wide{aspect-ratio:16/9}
 .strip-title{margin:clamp(32px,5vw,48px) 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
@@ -672,6 +674,31 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .impf{background:var(--bg);border-top:1px solid var(--line)}
 .depistage{background:var(--bg);border-top:1px solid var(--line)}
 .academie{background:var(--surface);border-top:1px solid var(--line)}
+
+/* Programmes phares */
+.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.pp>*{margin:0}
+.pp-dark{background:var(--brand-deep);border-color:var(--brand-deep);color:var(--on-brand)}
+.pp-num{font:600 1rem var(--f-display);font-style:italic;color:var(--gold-ink)}
+.pp-dark .pp-num{color:var(--gold)}
+.pp h3{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+.pp-sub{font-weight:700;color:var(--brand-ink);margin-top:-8px!important}
+.pp-tag{font-family:var(--f-display);font-size:1.18rem;line-height:1.4}
+.pp-dark .pp-tag{color:var(--gold)}
+.pp>p:not(.pp-tag):not(.pp-sub){color:var(--muted)}
+.pp.pp-dark>p:not(.pp-tag):not(.pp-sub){color:#E6D8EE}
+.pp-dark .pp-amb strong{color:var(--on-brand)}
+.pp .btn{align-self:flex-start;margin-top:auto}
+.pp-keys{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pp-keys li{border-radius:var(--r-sm);padding:12px 12px 14px;background:var(--soft);font-size:.82rem;line-height:1.3;color:var(--muted);display:grid;gap:4px}
+.pp-keys b{font:600 1.35rem/1.05 var(--f-display);color:var(--brand-ink)}
+.pp-dark .pp-keys li{background:rgba(255,255,255,.08);color:var(--on-brand-muted)}
+.pp-dark .pp-keys b{color:var(--gold)}
+.pp-keys.light{margin:18px 0}
+.equi .evt-txt>p+p,.equi .pp-keys+p{margin-top:12px}
+@media (max-width:900px){.pp-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.pp-keys{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <!-- Pictogrammes -->
@@ -770,21 +797,27 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     <a class="acc" href="#partenaires"><span class="pastille"><svg><use href="#i-hand"/></svg></span><h3>Devenir partenaire</h3><p>Soutenez l'entrepreneuriat féminin avec nous.</p><span class="go">S'associer →</span></a>
   </div></div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="imp-teaser">
-      <div class="imp-teaser-head">
-        <span class="eyebrow">Notre programme phare</span>
-        <h2>Impulsion 2027 : <em class="gold">5 étapes</em> pour passer de l'idée au financement.</h2>
-        <p>Pendant 52 semaines, chaque participante se forme, fait connaître son activité, développe ses ventes, élargit son réseau et prépare son dossier de financement.</p>
-        <a class="btn btn-brand" href="#impulsion">Voir le programme détaillé <svg><use href="#i-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <ol class="imp-mini">
-        <li><b>1</b><div><strong>Formation</strong><span>Sem. 1 à 10</span></div></li>
-        <li><b>2</b><div><strong>Portrait professionnel</strong><span>Sem. 11 à 24</span></div></li>
-        <li><b>3</b><div><strong>Développement commercial</strong><span>Sem. 25 à 36</span></div></li>
-        <li><b>4</b><div><strong>Réseautage et opportunités</strong><span>Sem. 37 à 44</span></div></li>
-        <li><b>5</b><div><strong>Préparation au financement</strong><span>Sem. 45 à 52</span></div></li>
-      </ol>
+  <section class="band" id="programmes-phares"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Nos programmes phares</span><h2>Deux programmes pour faire grandir les femmes <em class="gold">entrepreneures</em>.</h2></div>
+    <div class="pp-grid">
+      <article class="pp pp-dark">
+        <span class="pp-num">01</span>
+        <h3>Impulsion 2027</h3>
+        <p class="pp-tag">Accompagner une nouvelle génération de femmes entrepreneures.</p>
+        <p>Un programme d'accompagnement destiné à soutenir le développement des entreprises féminines à travers la formation, le mentorat, la structuration des activités, la communication, la visibilité et l'accompagnement à l'accès aux opportunités de financement.</p>
+        <ul class="pp-keys"><li><b>300</b>jeunes femmes entrepreneures</li><li><b>1 an</b>d'accompagnement</li><li><b>5</b>étapes</li></ul>
+        <p class="pp-amb"><strong>Notre ambition&nbsp;:</strong> accompagner 300 jeunes femmes entrepreneures sur une année.</p>
+        <a class="btn btn-gold" href="#impulsion">Découvrir Impulsion 2027</a>
+      </article>
+      <article class="pp">
+        <span class="pp-num">02</span>
+        <h3>ÉQUILIBRE</h3>
+        <p class="pp-sub">La caravane nationale de formation</p>
+        <p class="pp-tag">Maîtriser ses finances pour mieux entreprendre et mieux gérer son foyer.</p>
+        <p>Un programme de renforcement des capacités destiné aux femmes chefs d'entreprise et commerçantes, sur la gestion du budget familial et la gestion financière de l'activité professionnelle. Déployé dans les villes et communes de Côte d'Ivoire, en collaboration avec les mairies.</p>
+        <ul class="pp-keys"><li><b>150</b>femmes par localité</li><li><b>8 jours</b>de formation intensive</li><li><b>Certificat</b>reconnu par l'État</li></ul>
+        <a class="btn btn-brand" href="#equilibre">Découvrir ÉQUILIBRE</a>
+      </article>
     </div>
   </div></section>
 
@@ -915,8 +948,8 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 
   <section class="band"><div class="wrap">
     <div class="facts">
-      <div class="fact big"><b>300</b><span>jeunes dames entrepreneures</span></div>
-      <div class="fact"><small>Notre objectif</small><p>Accompagner 300 jeunes dames entrepreneures pendant un an avec un programme complet, pour renforcer leurs compétences, leur visibilité, leurs opportunités d'affaires et leur accès au financement.</p></div>
+      <div class="fact big"><b>300</b><span>jeunes femmes entrepreneures accompagnées sur une année</span></div>
+      <div class="fact"><small>Notre ambition</small><p><strong>Accompagner une nouvelle génération de femmes entrepreneures.</strong><br>Un programme d'accompagnement destiné à soutenir le développement des entreprises féminines à travers la formation, le mentorat, la structuration des activités, la communication, la visibilité et l'accompagnement à l'accès aux opportunités de financement.</p></div>
       <div class="fact"><small>Durée</small><p><strong>1 an · 52 semaines</strong><br>Janvier à décembre 2027</p></div>
       <div class="fact"><small>Parcours</small><p><strong>5 étapes</strong><br>Structurées et concrètes, avec des résultats mesurables.</p></div>
     </div>
@@ -1143,7 +1176,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <a class="act" href="#abobo" data-scroll="abobo"><figure><img src="img/abobo-energie.jpg" alt="Participantes de la formation au numérique à Abobo" style="object-position:50% 40%"></figure><div><span class="chip">Pour les adhérentes</span><h3>Formations digitales offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle.</p></div></a>
       <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/octobre-rose-1.jpg" alt="Deux membres de la fédération en blazer rose lors de la journée Octobre rose" style="object-position:60% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div></a>
       <a class="act" href="#actualites"><figure><img src="img/mercredi.jpg" alt="Visuel Le Mercredi des Entrepreneures" style="object-position:50% 30%"></figure><div><span class="chip">Chaque mercredi</span><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil, une inspiration, une question pour avancer dans la semaine.</p></div></a>
-      <a class="act" href="#equilibre" data-scroll="equilibre"><figure><img src="img/equi-expo-stand.jpg" alt="Participantes de la caravane ÉQUILIBRE sur leur stand d'exposition" style="object-position:50% 30%"></figure><div><span class="chip">Dans les communes</span><h3>Caravane ÉQUILIBRE</h3><p>Des formations dans les communes, clôturées par une exposition des produits des participantes.</p></div></a>
+      <a class="act" href="#equilibre" data-scroll="equilibre"><figure><img src="img/equi-expo-stand.jpg" alt="Participantes de la caravane ÉQUILIBRE sur leur stand d'exposition" style="object-position:50% 30%"></figure><div><span class="chip">Dans les communes</span><h3>ÉQUILIBRE, la caravane nationale</h3><p>Budget familial et gestion financière : 8 jours de formation dans les communes, avec certificat reconnu par l'État.</p></div></a>
       <a class="act" href="#institutions" data-scroll="institutions"><figure><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:55% 30%"></figure><div><span class="chip">Institutions</span><h3>Rayonnement institutionnel</h3><p>Cérémonies officielles et rencontres avec les partenaires diplomatiques et les institutions nationales.</p></div></a>
     </div>
   </div></section>
@@ -1155,7 +1188,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <a href="#institutions" data-scroll="institutions">Aux côtés des institutions</a>
         <a href="#impulse-femme" data-scroll="impulse-femme">IMPULSE FEMME</a>
         <a href="#abobo" data-scroll="abobo">Formation numérique à Abobo</a>
-        <a href="#equilibre" data-scroll="equilibre">Caravane ÉQUILIBRE</a>
+        <a href="#equilibre" data-scroll="equilibre">ÉQUILIBRE</a>
         <a href="#btp" data-scroll="btp">Formations BTP</a>
         <a href="#decoration" data-scroll="decoration">Carrelage et décoration</a>
         <a href="#graduation" data-scroll="graduation">Graduation BTP</a>
@@ -1217,10 +1250,15 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   <section class="band equi" id="equilibre"><div class="wrap">
     <div class="evt-feature">
       <div class="evt-txt">
-        <span class="eyebrow">Caravane de formation dans les communes</span>
-        <h2>La caravane <em class="gold">ÉQUILIBRE</em></h2>
-        <p class="evt-lead">À l'issue de chaque programme de formation de notre caravane ÉQUILIBRE, déployée dans les différentes communes, la FJDE-CI organise une journée spéciale de clôture.</p>
-        <div class="evt-goal"><p>Cette journée est marquée par une exposition des produits et services des participantes. Elle constitue un cadre privilégié de valorisation des compétences acquises, de visibilité pour les femmes entrepreneures et de mise en relation entre les participantes, les partenaires et les acteurs économiques.</p></div>
+        <span class="eyebrow">Programme phare · Caravane nationale de formation</span>
+        <h2><em class="gold">ÉQUILIBRE</em>, la caravane nationale de formation</h2>
+        <p class="evt-lead">Maîtriser ses finances pour mieux entreprendre et mieux gérer son foyer.</p>
+        <p>ÉQUILIBRE est un programme de renforcement des capacités destiné aux femmes chefs d'entreprise et commerçantes. Il porte sur deux dimensions essentielles&nbsp;: la gestion du budget familial et la gestion financière de l'activité professionnelle.</p>
+        <p>Déployé dans les villes et communes de Côte d'Ivoire, en collaboration avec les mairies, ce programme ambitionne de former 150 femmes par localité.</p>
+        <ul class="pp-keys light"><li><b>150</b>femmes par localité</li><li><b>8 jours</b>de formation intensive</li><li><b>Certificat</b>reconnu par l'État</li></ul>
+        <p>Chaque session comprend huit jours de formation intensive, suivis d'une cérémonie officielle de graduation. À l'issue du parcours, les participantes reçoivent des certificats de formation reconnus par l'État de Côte d'Ivoire.</p>
+        <p>À l'issue de chaque programme, la FJDE-CI organise aussi une journée spéciale de clôture, marquée par une exposition des produits et services des participantes&nbsp;: un cadre privilégié de valorisation des compétences acquises, de visibilité pour les femmes entrepreneures et de mise en relation entre les participantes, les partenaires et les acteurs économiques.</p>
+        <div class="evt-goal"><p>À travers cette caravane nationale, la FJDE-CI souhaite rapprocher la formation des femmes, renforcer leur autonomie financière et contribuer à la pérennité de leurs activités économiques.</p></div>
       </div>
       <div class="carousel" aria-roledescription="carrousel" aria-label="Photos de la caravane ÉQUILIBRE"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 8"><button type="button" data-src="img/equi-expo-stand.jpg" data-cap="Journée de clôture : exposition des produits des participantes"><img class="c-bg" src="img/equi-expo-stand.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/equi-expo-stand.jpg" alt="Trois participantes présentent leurs boissons sur leur stand d'exposition"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 8"><button type="button" data-src="img/equi-expo-thes.jpg" data-cap="Exposition : thés à la lavande et au safran"><img class="c-bg" src="img/equi-expo-thes.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-thes.jpg" alt="Une participante présente ses thés à la lavande et au safran" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 8"><button type="button" data-src="img/equi-expo-legumes.jpg" data-cap="Exposition : produits vivriers"><img class="c-bg" src="img/equi-expo-legumes.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-legumes.jpg" alt="Une participante dispose ses légumes frais sur son stand" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="4 sur 8"><button type="button" data-src="img/equi-expo-mode.jpg" data-cap="Exposition : mode et couture"><img class="c-bg" src="img/equi-expo-mode.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-mode.jpg" alt="Une participante présente ses robes sur un portant" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="5 sur 8"><button type="button" data-src="img/equi-formation-echanges.jpg" data-cap="Caravane ÉQUILIBRE : échanges entre participantes"><img class="c-bg" src="img/equi-formation-echanges.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-echanges.jpg" alt="Participantes en discussion sous une tente pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="6 sur 8"><button type="button" data-src="img/equi-formation-attentives.jpg" data-cap="Caravane ÉQUILIBRE : participantes attentives"><img class="c-bg" src="img/equi-formation-attentives.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-attentives.jpg" alt="Trois jeunes participantes attentives pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="7 sur 8"><button type="button" data-src="img/equi-formation-ecoute.jpg" data-cap="Caravane ÉQUILIBRE : à l'écoute de la formatrice"><img class="c-bg" src="img/equi-formation-ecoute.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-ecoute.jpg" alt="Deux participantes concentrées pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="8 sur 8"><button type="button" data-src="img/equi-formation-salle.jpg" data-cap="Caravane ÉQUILIBRE : en salle de formation"><img class="c-bg" src="img/equi-formation-salle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-salle.jpg" alt="Deux participantes applaudissent pendant une session" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
     </div>
