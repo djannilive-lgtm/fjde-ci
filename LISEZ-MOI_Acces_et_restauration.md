@@ -6,7 +6,10 @@ Sauvegarde faite le 4 décembre 2026 par Génération Hybride.
 
 | Élément | Adresse |
 |---|---|
-| Site en ligne | https://djannilive-lgtm.github.io/fjde-ci/ |
+| Site en ligne | https://fjdeci.org (adresse de secours : https://djannilive-lgtm.github.io/fjde-ci/) |
+| Nom de domaine | fjdeci.org, acheté chez OVHcloud (compte de Yannick Doho), protection contre le transfert activée |
+| Réglage DNS (OVH > Zone DNS) | 4 entrées A pour @ : 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ; une entrée CNAME : www → djannilive-lgtm.github.io. |
+| Domaine côté GitHub | Settings > Pages > Custom domain = fjdeci.org (fichier `CNAME` à la racine du dépôt, à garder) |
 | Dépôt GitHub (code) | https://github.com/djannilive-lgtm/fjde-ci |
 | Compte GitHub propriétaire | djannilive-lgtm |
 | Branche publiée | main, dossier racine « / (root) » (Settings > Pages) |
@@ -30,7 +33,7 @@ Sauvegarde faite le 4 décembre 2026 par Génération Hybride.
 ### Option A : un autre compte GitHub (gratuit)
 1. Connecte-toi au nouveau compte et crée un dépôt **public** nommé `fjde-ci`.
 2. Dans le dépôt, clique sur **Add file > Upload files**.
-3. Décompresse `01_Site_pret_a_publier.zip`, puis glisse tout son contenu : `index.html`, le dossier `img` et `.nojekyll`.
+3. Décompresse `01_Site_pret_a_publier.zip`, puis glisse tout son contenu : `index.html`, les dossiers `img` et `video`, `.nojekyll` et `CNAME`.
 4. Clique sur **Commit changes**.
 5. Va dans **Settings > Pages**, puis choisis Source « Deploy from a branch », branche `main` et dossier `/ (root)`. Clique sur **Save**.
 6. Une à deux minutes plus tard, le site est en ligne sur `https://NOUVEAU-COMPTE.github.io/fjde-ci/`.
@@ -78,7 +81,8 @@ git push -u origin main
 - Les coordonnées : adresse, téléphone/WhatsApp et e-mail. Elles sont marquées « à préciser » sur le site.
 - Les vraies fiches de l'annuaire. Celles en place sont des fiches d'exemple.
 - Les formulaires d'adhésion et de contact. Ce sont des démonstrations à relier à un service d'envoi (Formspree, Web3Forms ou un e-mail).
-- Le nom de domaine (exemple : fjde-ci.org), à acheter **au nom de la FJDE-CI**.
+- Le nom de domaine fjdeci.org est relié. Il est au nom de Yannick Doho chez OVH : à transférer au nom de la FJDE-CI si la fédération le souhaite.
+- Si le site est réinstallé ailleurs (option B ou C), refaire pointer les entrées DNS d'OVH vers le nouvel hébergeur.
 
 ## 6. Recommandations pour ne rien perdre
 
