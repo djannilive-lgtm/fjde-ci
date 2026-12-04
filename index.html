@@ -850,8 +850,8 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .lw-mark{height:96px;width:100%;display:grid;place-items:center}
 .lw-crop{display:block;overflow:hidden}
 .lw-crop img{max-width:none!important;max-height:none!important;display:block}
-.lw-mark img{max-width:90%;max-height:80px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s,transform .3s}
-.lw:hover .lw-mark img{filter:none;opacity:1;transform:scale(1.04)}
+.lw-mark img{max-width:min(90%,200px);max-height:62px;object-fit:contain;transition:transform .3s}
+.lw:hover .lw-mark img{transform:scale(1.04)}
 .lw-badge{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #D9CCE0;background:#F7F2F9;color:#5A4766;font:600 1.35rem/1 var(--f-display);letter-spacing:.02em;transition:color .3s,border-color .3s,background .3s}
 .lw-badge.sm{font-size:.92rem;letter-spacing:.04em}
 .lw:hover .lw-badge{color:var(--brand);border-color:var(--brand);background:#fff}
