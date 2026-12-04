@@ -145,8 +145,10 @@ em.gold{font-style:italic;color:var(--gold-ink);font-weight:500}
 .mission .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(32px,6vw,88px);align-items:center}
 .mission .eyebrow{color:var(--gold)}
 .mission blockquote{margin:22px 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.45rem,2.6vw,2.05rem);line-height:1.32;letter-spacing:-.01em}
-.mission blockquote::before{content:"«\00a0";color:var(--gold)}
-.mission blockquote::after{content:"\00a0»";color:var(--gold)}
+.mission blockquote{font-size:clamp(1.2rem,2vw,1.6rem)}
+.mission blockquote p+p{margin-top:.9em;font-size:.86em;color:var(--on-brand-muted)}
+.mission blockquote p:first-child::before{content:"«\00a0";color:var(--gold)}
+.mission blockquote p:last-child::after{content:"\00a0»";color:var(--gold)}
 .big300{display:grid;gap:8px;justify-items:start;padding-left:clamp(0px,3vw,40px);border-left:1px solid rgba(255,255,255,.22)}
 .big300 b{font-family:var(--f-display);font-size:clamp(5.5rem,12vw,9.5rem);font-weight:600;line-height:.85;color:var(--gold);letter-spacing:-.04em}
 .big300 strong{font-size:1.1rem;font-weight:700;line-height:1.3;max-width:16ch}
@@ -578,6 +580,14 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 @media (max-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.results{grid-template-columns:minmax(0,1fr)}}
 
+
+.cta-band .cta-text{display:grid;gap:12px;margin-top:16px;max-width:62ch}
+.cta-band .cta-text p{margin:0}
+.cta-band .cta-text strong{color:var(--on-brand)}
+.cta-band .cta-sign{font-weight:700;color:var(--gold)!important}
+.cta-band .btns{flex-direction:column;align-items:stretch}
+@media (max-width:820px){.cta-band .btns{flex-direction:row;align-items:center}}
+.link-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 
 <!-- Pictogrammes -->
@@ -736,15 +746,15 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   <section class="band"><div class="wrap intro-grid">
     <div><span class="eyebrow">La FJDE-CI</span><h2 style="margin-top:14px">Des femmes compétentes, une économie <em class="gold">meilleure</em>.</h2></div>
     <div class="prose">
-      <p>La <strong>Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</strong> rassemble les jeunes femmes qui créent ou développent leur entreprise. Elle les motive, les forme et les équipe dans leur parcours entrepreneurial.</p>
-      <p>Elle crée entre elles un double réseau : un <strong>réseau d'affaires</strong>, où l'on partage ses expériences et ses contacts, et un <strong>réseau de clientes</strong>, puisque chaque adhérente est aussi une consommatrice qui peut acheter auprès des autres.</p>
+      <p>La <strong>Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire (FJDE-CI)</strong> est une organisation engagée dans la promotion, l'accompagnement et le développement de l'entrepreneuriat féminin en Côte d'Ivoire.</p>
+      <p>Elle rassemble des femmes entrepreneures issues de différents secteurs d'activité, autour d'une ambition commune&nbsp;: renforcer leurs compétences, favoriser leur autonomisation économique, soutenir la croissance de leurs entreprises et promouvoir leur leadership.</p>
       <p>Avec son programme <a href="#impulsion"><strong>Impulsion 2027</strong></a>, la fédération va accompagner, former et aider à financer <strong>300 jeunes dames entrepreneures</strong> pendant un an.</p>
     </div>
   </div></section>
 
   <section class="band mission"><div class="wrap">
     <div><span class="eyebrow">Notre mission</span>
-      <blockquote>Renforcer les compétences des jeunes dames entrepreneures de Côte d'Ivoire, œuvrer pour leur autonomisation, former à l'entrepreneuriat, leur donner les outils nécessaires, créer des opportunités de réseautage et mener des actions concrètes pour une autonomisation économique durable.</blockquote></div>
+      <blockquote><p>Fédérer, former, accompagner et promouvoir les jeunes dames entrepreneures de Côte d'Ivoire afin de renforcer leurs capacités, favoriser leur autonomisation économique, soutenir le développement de leurs entreprises et faciliter leur accès aux opportunités, aux financements, aux marchés et aux partenariats stratégiques.</p><p>À travers la formation, le mentorat, le réseautage, l'accompagnement entrepreneurial et les actions sociales, nous œuvrons à faire émerger une génération de femmes leaders, autonomes, compétitives et actrices du développement économique et social de la Côte d'Ivoire.</p></blockquote></div>
     <div class="big300"><b>4</b><strong>axes d'action</strong><span>Former · Connecter · Financer · Propulser</span></div>
   </div></section>
 
@@ -829,7 +839,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   </div></section>
 
   <section class="band actus" id="parcours"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Le parcours</span><h2>Cinq étapes sur 52 semaines.</h2><p>Choisissez une étape pour voir son contenu. La longueur de chaque bloc correspond à sa durée.</p></div>
+    <div class="section-head"><span class="eyebrow">Le parcours</span><h2>Cinq étapes sur 52 semaines.</h2><p>Choisissez une étape pour voir son contenu. La longueur de chaque bloc correspond à sa durée. <button type="button" class="link-btn" data-src="img/impulsion-2027.jpg" data-cap="Affiche du programme Impulsion 2027">Voir l'affiche du programme</button></p></div>
     <div class="track" role="tablist" aria-label="Étapes du programme">
       <button role="tab" id="t1" aria-controls="p1" aria-selected="true" style="--w:10"><small>Étape 1 · Sem. 1–10</small><strong>Formation</strong></button>
       <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" style="--w:14"><small>Étape 2 · Sem. 11–24</small><strong>Portrait professionnel</strong></button>
@@ -903,11 +913,16 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <div class="cta-band">
-      <div><h2>Participer ou soutenir <span class="script">Impulsion 2027</span></h2>
-        <p>Vous êtes une jeune entrepreneure et le programme vous intéresse, ou vous souhaitez le soutenir en tant que partenaire&nbsp;? Écrivez-nous.</p></div>
+      <div><h2>Rejoignez ou soutenez <span class="script">Impulsion 2027</span></h2>
+        <div class="cta-text">
+          <p>Vous êtes une jeune femme entrepreneure et souhaitez développer votre activité, renforcer vos compétences et saisir de nouvelles opportunités&nbsp;?</p>
+          <p>Vous êtes une entreprise, une institution ou un partenaire engagé en faveur de l'entrepreneuriat féminin et souhaitez contribuer à l'émergence d'une nouvelle génération de femmes entrepreneures&nbsp;?</p>
+          <p><strong>Le programme Impulsion 2027 vous ouvre ses portes&nbsp;!</strong> Que vous souhaitiez bénéficier de cet accompagnement ou contribuer à sa réalisation en tant que partenaire, nous serions ravis d'échanger avec vous.</p>
+          <p class="cta-sign">Ensemble, donnons aux femmes entrepreneures les moyens de réussir durablement.</p>
+        </div></div>
       <div class="btns">
-        <a class="btn btn-gold" href="#contact" data-objet="Programme Impulsion 2027">Je suis intéressée</a>
-        <button type="button" class="btn btn-ghost" data-src="img/impulsion-2027.jpg" data-cap="Affiche du programme Impulsion 2027">Voir l'affiche</button>
+        <a class="btn btn-gold" href="#contact" data-objet="Programme Impulsion 2027">Intégrer le programme</a>
+        <a class="btn btn-ghost" href="#contact" data-objet="Je souhaite devenir partenaire">Devenir partenaire</a>
       </div>
     </div>
   </div></section>
