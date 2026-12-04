@@ -607,6 +607,20 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .mosaic button:hover img{transform:scale(1.04)}
 @media (max-width:900px){.evt-feature{grid-template-columns:minmax(0,1fr)}.mosaic{aspect-ratio:4/3.4}}
+
+.instit{background:var(--surface);border-top:1px solid var(--line)}
+.evt-feature.rev .evt-txt{order:2}
+.mosaic4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:12px}
+.mosaic4 button{padding:0;border:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;background:var(--soft);aspect-ratio:3/4}
+.mosaic4 .m-wide{grid-column:1/-1;aspect-ratio:16/9}
+.mosaic4 img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.mosaic4 button:hover img{transform:scale(1.04)}
+@media (max-width:900px){.evt-feature.rev .evt-txt{order:0}}
+
+.abobo{background:var(--bg);border-top:1px solid var(--line)}
+.mosaic4.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mosaic4.two button{aspect-ratio:4/3}
+.mosaic4.two .m-wide{aspect-ratio:16/9}
 </style>
 
 <!-- Pictogrammes -->
@@ -735,10 +749,10 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 
   <section class="band"><div class="wrap">
     <div class="teaser">
-      <img src="img/presidente.jpg" alt="Aimonne Diehy, présidente de la FJDE-CI">
+      <img src="img/presidente.jpg" alt="Claudia Aimonne Diehy, présidente fondatrice de la FJDE-CI">
       <div><span class="eyebrow">Le mot de la présidente</span>
         <blockquote style="margin-top:12px">« La croissance d'une entreprise repose aussi sur la capacité à s'entourer, à se former et à intégrer un réseau qui ouvre des portes. »</blockquote>
-        <cite>Aimonne Diehy, présidente de la FJDE-CI</cite></div>
+        <cite>Claudia Aimonne Diehy, présidente fondatrice de la FJDE-CI</cite></div>
       <a class="btn btn-ghost" href="#gouvernance">Lire son message</a>
     </div>
   </div></section>
@@ -811,11 +825,11 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   <div class="frise" aria-hidden="true"></div>
 
   <section class="band"><div class="wrap pres-grid">
-    <div class="pres-photo"><div class="arch"><img src="img/presidente.jpg" alt="Aimonne Diehy, présidente de la FJDE-CI, en blazer rose lors d'un événement de la fédération"></div></div>
+    <div class="pres-photo"><div class="arch"><img src="img/presidente.jpg" alt="Claudia Aimonne Diehy, présidente fondatrice de la FJDE-CI, en blazer rose lors d'un événement de la fédération"></div></div>
     <div>
       <span class="eyebrow">Le mot de la présidente</span>
       <p class="pres-quote">Le développement d'une entreprise commence certes par une bonne décision, mais sa croissance repose aussi sur la capacité à s'entourer, à se former et à intégrer un réseau qui ouvre des portes, crée des opportunités et permet de grandir aux côtés d'autres entrepreneurs.</p>
-      <div class="pres-sign"><span class="script">Aimonne Diehy</span><small>Présidente de la FJDE-CI</small></div>
+      <div class="pres-sign"><span class="script">Claudia Aimonne Diehy</span><small>Présidente fondatrice de la FJDE-CI</small></div>
       <p class="pres-ask"><b>Cette semaine,</b> prenez 30 minutes pour regarder votre activité avec honnêteté. Qu'est-ce qui fonctionne&nbsp;? Qu'est-ce qui ne fonctionne plus&nbsp;? Que devez-vous améliorer ou changer&nbsp;?</p>
     </div>
   </div></section>
@@ -1075,11 +1089,11 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   <section class="band"><div class="wrap">
     <div class="act-grid">
       <a class="act" href="#impulsion"><figure><img src="img/panel.jpg" alt="Une participante prend la parole lors d'une rencontre de formation" style="object-position:45% 30%"></figure><div><span class="chip">Janvier à décembre 2027</span><h3>Programme Impulsion 2027</h3><p>300 jeunes dames entrepreneures accompagnées pendant un an, en 5 étapes.</p></div></a>
-      <a class="act" href="#adhesion"><figure><img src="img/invisible.jpg" alt="Visuel Ne restez pas invisible" style="object-position:50% 25%"></figure><div><span class="chip">Pour les adhérentes</span><h3>Formations digitales offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle.</p></div></a>
+      <a class="act" href="#abobo" data-scroll="abobo"><figure><img src="img/abobo-energie.jpg" alt="Participantes de la formation au numérique à Abobo" style="object-position:50% 40%"></figure><div><span class="chip">Pour les adhérentes</span><h3>Formations digitales offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle.</p></div></a>
       <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/octobre-rose-2.jpg" alt="Une adhérente tient le cadre photo de la FJDE-CI lors de la journée Octobre rose" style="object-position:70% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div></a>
       <a class="act" href="#actualites"><figure><img src="img/mercredi.jpg" alt="Visuel Le Mercredi des Entrepreneures" style="object-position:50% 30%"></figure><div><span class="chip">Chaque mercredi</span><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil, une inspiration, une question pour avancer dans la semaine.</p></div></a>
       <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/exposition-thes.jpg" alt="Une adhérente présente ses thés à la lavande et au safran" style="object-position:50% 40%"></figure><div><span class="chip">Réseau</span><h3>Rencontres et expositions</h3><p>Panels, échanges et présentation des produits des adhérentes.</p></div></a>
-      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/ministere-1.jpg" alt="Photo de groupe au Ministère de la Femme, de la Famille et de l'Enfant" style="object-position:50% 60%"></figure><div><span class="chip">Institutions</span><h3>Aux côtés des institutions</h3><p>Rencontres, dont celle du Ministère de la Femme, de la Famille et de l'Enfant.</p></div></a>
+      <a class="act" href="#institutions" data-scroll="institutions"><figure><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:55% 30%"></figure><div><span class="chip">Institutions</span><h3>Rayonnement institutionnel</h3><p>Cérémonies officielles et rencontres avec les partenaires diplomatiques et les institutions nationales.</p></div></a>
     </div>
   </div></section>
 
@@ -1096,6 +1110,36 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <button type="button" class="m-tall" data-src="img/leaders-duo.jpg" data-cap="La Rencontre des Leaders"><img src="img/leaders-duo.jpg" alt="Deux participantes posent devant la scène de la Rencontre des Leaders" style="object-position:50% 55%"></button>
       <button type="button" data-src="img/leaders-allee.jpg" data-cap="La Rencontre des Leaders : la salle pendant les échanges"><img src="img/leaders-allee.jpg" alt="La salle de la Rencontre des Leaders, tables rondes et scène au fond" style="object-position:50% 38%"></button>
       <button type="button" data-src="img/leaders-salle.jpg" data-cap="Les participantes de la Rencontre des Leaders"><img src="img/leaders-salle.jpg" alt="Participantes assises aux tables pendant la rencontre" style="object-position:40% 62%"></button>
+    </div>
+  </div></section>
+
+  <section class="band instit" id="institutions"><div class="wrap evt-feature rev">
+    <div class="evt-txt">
+      <span class="eyebrow">Rayonnement institutionnel</span>
+      <h2>Aux côtés des <em class="gold">institutions</em></h2>
+      <p class="evt-lead">La Fédération, représentée par sa Présidente fondatrice, Madame Claudia Aimonne Diehy, prend part à plusieurs cérémonies officielles et rencontres institutionnelles, notamment aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire et des autorités politiques ivoiriennes.</p>
+      <p>Ces participations témoignent de l'engagement de la FJDE-CI, de son rayonnement institutionnel et de sa volonté de renforcer les relations avec les partenaires diplomatiques et les institutions nationales.</p>
+    </div>
+    <div class="mosaic4">
+      <button type="button" class="m-wide" data-src="img/instit-ambassade.jpg" data-cap="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire"><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:50% 30%"></button>
+      <button type="button" data-src="img/instit-ceremonie.jpg" data-cap="Cérémonie officielle"><img src="img/instit-ceremonie.jpg" alt="Photo lors d'une cérémonie officielle en soirée" style="object-position:50% 40%"></button>
+      <button type="button" data-src="img/instit-rencontre-1.jpg" data-cap="Rencontre institutionnelle"><img src="img/instit-rencontre-1.jpg" alt="Photo lors d'une rencontre institutionnelle" style="object-position:50% 30%"></button>
+      <button type="button" data-src="img/instit-rencontre-2.jpg" data-cap="Rencontre institutionnelle"><img src="img/instit-rencontre-2.jpg" alt="Photo lors d'une rencontre institutionnelle" style="object-position:50% 25%"></button>
+    </div>
+  </div></section>
+
+  <section class="band abobo" id="abobo"><div class="wrap evt-feature">
+    <div class="evt-txt">
+      <span class="eyebrow">Août 2024 · Formation</span>
+      <h2>Formation au <em class="gold">numérique</em> à Abobo</h2>
+      <p class="evt-lead">En août 2024, la FJDE-CI a organisé une formation aux outils et compétences numériques au profit des femmes commerçantes et entrepreneures de la commune d'Abobo.</p>
+      <p>Une journée particulièrement intense, riche en apprentissages, en échanges et en partage d'expériences.</p>
+      <div class="evt-goal"><p>Cette initiative avait pour objectif de renforcer les compétences digitales des participantes et de leur permettre de mieux exploiter les opportunités du numérique pour développer et moderniser leurs activités.</p></div>
+    </div>
+    <div class="mosaic4 two">
+      <button type="button" class="m-wide" data-src="img/abobo-energie.jpg" data-cap="Formation au numérique à Abobo, août 2024"><img src="img/abobo-energie.jpg" alt="Participantes en t-shirt FJDE-CI, bras levés, pendant la formation à Abobo" style="object-position:50% 40%"></button>
+      <button type="button" data-src="img/abobo-salle.jpg" data-cap="Les participantes de la formation au numérique à Abobo"><img src="img/abobo-salle.jpg" alt="La salle de formation remplie de participantes à Abobo" style="object-position:50% 55%"></button>
+      <button type="button" data-src="img/abobo-participantes.jpg" data-cap="Participantes attentives pendant la formation"><img src="img/abobo-participantes.jpg" alt="Participantes attentives, assises aux tables de la formation" style="object-position:50% 55%"></button>
     </div>
   </div></section>
 
@@ -1220,7 +1264,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   function route(){
     var h=(location.hash||'').slice(1); var target=null;
     var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
-    var anchors={galerie:'activites',leaders:'activites',parcours:'impulsion'}; if(anchors[h]){target=h;h=anchors[h];}
+    var anchors={galerie:'activites',leaders:'activites',institutions:'activites',abobo:'activites',parcours:'impulsion'}; if(anchors[h]){target=h;h=anchors[h];}
     if(!views[h])h='accueil';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==h;});
     navLinks.forEach(function(a){if(a.dataset.page===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
