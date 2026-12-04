@@ -818,6 +818,16 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .mc:nth-child(1) img{transform:rotate(-3deg)}.mc:nth-child(2) img{transform:rotate(2deg) translateY(18px)}
 .mc:hover img{transform:none}
 @media (max-width:860px){.media-home{grid-template-columns:minmax(0,1fr)}}
+
+.pcat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pcat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 26px 28px;display:grid;gap:14px;align-content:start}
+.pcat .pastille{width:50px;height:50px}.pcat .pastille svg{width:24px;height:24px}
+.pcat h3{font-size:1.35rem}
+.pcat ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pcat li{padding:10px 14px;border-radius:var(--r-sm);background:var(--soft);font-weight:700;font-size:.95rem;color:var(--ink)}
+.pcat-also{margin-top:24px;color:var(--muted)}
+.pcat-also a{color:var(--brand-ink);font-weight:700}
+@media (max-width:760px){.pcat-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <!-- Pictogrammes -->
@@ -996,13 +1006,15 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     <div class="partners"><span class="eyebrow">Ils agissent à nos côtés</span>
       <ul class="partner-list">
         <li>Ministère de la Femme, de la Famille et de l'Enfant</li>
-        <li>Ambassade des États-Unis en Côte d'Ivoire</li>
-        <li>Centre hospitalier de Marcory</li>
-        <li>Les mairies partenaires d'ÉQUILIBRE</li>
-        <li>Réseau des Femmes dans le BTP</li>
-        <li>Femmes Entrepreneures Tout Horizon</li>
+        <li>Ambassade des États-Unis</li>
+        <li>Mairies et collectivités</li>
+        <li>FDFP</li>
+        <li>FIN'Elle</li>
+        <li>Banque Micro</li>
+        <li>CAC Microcrédit</li>
+        <li>COOPEC</li>
       </ul>
-      <a class="btn btn-ghost" href="#partenaires">Nos partenaires</a></div>
+      <a class="btn btn-ghost" href="#nos-partenaires">Nos partenaires</a></div>
   </div></section>
 
   <section class="band"><div class="wrap">
@@ -1678,16 +1690,19 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     <div class="carousel" aria-roledescription="carrousel" aria-label="Photos avec l'Ambassade des États-Unis en Côte d'Ivoire"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 8"><button type="button" data-src="img/amb-drapeaux.jpg" data-cap="À l'Ambassade des États-Unis en Côte d'Ivoire"><img class="c-bg" src="img/amb-drapeaux.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/amb-drapeaux.jpg" alt="Deux femmes posent entre les drapeaux américain et ivoirien"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 8"><button type="button" data-src="img/amb-facade.jpg" data-cap="Devant l'Ambassade des États-Unis en Côte d'Ivoire"><img class="c-bg" src="img/amb-facade.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-facade.jpg" alt="Deux représentants de la fédération devant la façade de l'ambassade" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 8"><button type="button" data-src="img/amb-rencontre.jpg" data-cap="Rencontre à l'Ambassade des États-Unis"><img class="c-bg" src="img/amb-rencontre.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-rencontre.jpg" alt="Photo de groupe devant le drapeau américain" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="4 sur 8"><button type="button" data-src="img/amb-discours.jpg" data-cap="Allocution lors d'une cérémonie de l'Ambassade"><img class="c-bg" src="img/amb-discours.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-discours.jpg" alt="Une intervenante prend la parole devant le drapeau américain" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="5 sur 8"><button type="button" data-src="img/amb-65-ans.jpg" data-cap="Célébration à l'Ambassade des États-Unis"><img class="c-bg" src="img/amb-65-ans.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-65-ans.jpg" alt="Une invitée pose devant les drapeaux américain et ivoirien et le chiffre 65" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="6 sur 8"><button type="button" data-src="img/amb-soiree.jpg" data-cap="Soirée officielle de l'Ambassade"><img class="c-bg" src="img/amb-soiree.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-soiree.jpg" alt="Arrivée des invités lors d'une soirée officielle" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="7 sur 8"><button type="button" data-src="img/amb-ceremonie.jpg" data-cap="Cérémonie à l'Ambassade"><img class="c-bg" src="img/amb-ceremonie.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-ceremonie.jpg" alt="Une intervenante au micro lors d'une cérémonie" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="8 sur 8"><button type="button" data-src="img/amb-evenement.jpg" data-cap="Événement à l'Ambassade des États-Unis en Côte d'Ivoire"><img class="c-bg" src="img/amb-evenement.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/amb-evenement.jpg" alt="Deux femmes posent lors d'un événement de l'ambassade" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Ils agissent à nos côtés</span><h2>Nos partenaires et collaborations.</h2></div>
-    <div class="collab">
-      <article><h3>Ministère de la Femme, de la Famille et de l'Enfant</h3><p>50 membres de la fédération formées dans le programme IMPULSE FEMME.</p><a href="#impulse-femme">Voir →</a></article>
-      <article><h3>Ambassade des États-Unis en Côte d'Ivoire</h3><p>Accompagnement et engagement aux côtés de la fédération.</p><a href="#remerciements">Voir →</a></article>
-      <article><h3>Centre hospitalier de Marcory</h3><p>Journée de dépistage gratuit pour les femmes commerçantes de la commune.</p><a href="#depistage">Voir →</a></article>
-      <article><h3>Les mairies</h3><p>Partenaires de la caravane nationale ÉQUILIBRE dans les villes et communes.</p><a href="#equilibre-programme">Voir →</a></article>
-      <article><h3>Réseau des Femmes dans le BTP</h3><p>Association membre&nbsp;: cérémonie de graduation des femmes du BTP et du génie civil.</p><a href="#graduation">Voir →</a></article>
-      <article><h3>Femmes Entrepreneures Tout Horizon</h3><p>Célébration du 8 mars 2026, avec notre Présidente fondatrice comme marraine.</p><a href="#journee-femmes">Voir →</a></article>
+  <section class="band" id="nos-partenaires"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Ils agissent à nos côtés</span><h2>Nos partenaires.</h2><p>Institutions, organismes de financement, acteurs de la formation et entreprises&nbsp;: ensemble, ils permettent à la fédération d'accompagner les femmes entrepreneures.</p></div>
+    <div class="pcat-grid">
+      <article class="pcat"><span class="pastille"><svg><use href="#i-fed"/></svg></span><h3>Partenaires institutionnels</h3>
+        <ul><li>Ministère de la Femme, de la Famille et de l'Enfant</li><li>Ambassade des États-Unis</li><li>Mairies et collectivités territoriales</li></ul></article>
+      <article class="pcat"><span class="pastille"><svg><use href="#i-financer"/></svg></span><h3>Partenaires financiers et microfinances</h3>
+        <ul><li>FIN'Elle</li><li>Banque Micro</li><li>CAC Microcrédit</li><li>COOPEC</li></ul></article>
+      <article class="pcat"><span class="pastille"><svg><use href="#i-former"/></svg></span><h3>Formation et renforcement des capacités</h3>
+        <ul><li>FDFP (Fonds de Développement de la Formation Professionnelle)</li><li>Cabinets de formation professionnelle</li><li>Centres de formation et structures spécialisées</li><li>Experts et formateurs indépendants</li></ul></article>
+      <article class="pcat"><span class="pastille"><svg><use href="#i-hand"/></svg></span><h3>Partenaires techniques et opérationnels</h3>
+        <ul><li>Entreprises privées</li><li>Cabinets d'expertise et de conseil</li><li>Structures d'accompagnement entrepreneurial</li></ul></article>
     </div>
+    <p class="pcat-also"><strong>Ils ont aussi agi à nos côtés&nbsp;:</strong> <a href="#depistage">le Centre hospitalier de Marcory</a>, <a href="#graduation">le Réseau des Femmes dans le BTP</a> (association membre) et <a href="#journee-femmes">Femmes Entrepreneures Tout Horizon</a>.</p>
   </div></section>
   <section class="band"><div class="wrap">
     <div class="section-head"><span class="eyebrow">Devenir partenaire</span><h2>Quatre façons de s'associer à la fédération.</h2><p>Votre soutien peut toucher directement les 300 jeunes femmes entrepreneures d'Impulsion 2027 et les participantes de la caravane ÉQUILIBRE.</p></div>
@@ -1780,7 +1795,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     var h=(location.hash||'').slice(1); var target=null;
     var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
     var alias2={equilibre:'equilibre-programme',galerie:'activites'}; if(alias2[h])h=alias2[h];
-    var anchors={emission:'magazine',formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion'};
+    var anchors={'nos-partenaires':'partenaires',emission:'magazine',formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion'};
     document.querySelectorAll('.cat-panel section[id]').forEach(function(x){anchors[x.id]='activites';});
     if(anchors[h]){target=h;h=anchors[h];}
     if(target&&window.showCat){var el=document.getElementById(target);var pn=el&&(el.classList.contains('cat-panel')?el:el.closest('.cat-panel'));if(!pn&&document.getElementById('panel-'+target))pn=document.getElementById('panel-'+target);if(pn){window.showCat(pn.id.replace('panel-',''));if(pn.id==='panel-'+target)target='cat-anchor';}}
