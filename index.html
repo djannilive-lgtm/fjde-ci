@@ -777,6 +777,16 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .socials.on-light{margin-top:26px}
 .socials.on-light .soc{color:var(--brand-ink);border-color:var(--line);background:var(--surface)}
 .socials.on-light .soc:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* Fil Facebook */
+.fb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,64px);align-items:start}
+.fb-txt h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:14px 0 14px}
+.fb-txt p{color:var(--muted);max-width:50ch}
+.fb-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow);display:grid;justify-items:center;gap:10px;min-width:0}
+.fb-box iframe{display:block;max-width:100%;border-radius:var(--r-sm);background:var(--surface)}
+.fb-fallback{font-size:.85rem;color:var(--muted);text-align:center;padding:6px 8px}
+.fb-fallback a{color:var(--brand-ink);font-weight:700}
+@media (max-width:900px){.fb-wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <!-- Pictogrammes -->
@@ -1521,12 +1531,25 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 <div class="view" data-view="actualites" data-title="Actualités" hidden>
   <section class="page-hero"><div class="wrap">
     <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Actualités</span></nav>
-      <h1>Conseils et <em>inspiration</em>.</h1>
-      <p>Le mot de la présidente et Le Mercredi des Entrepreneures : chaque semaine, de quoi faire avancer votre activité.</p></div>
+      <h1>Nos <em>actualités</em>.</h1>
+      <p>Les dernières nouvelles de la fédération, en direct de notre page Facebook, et chaque semaine des conseils pour faire avancer votre activité.</p></div>
     <div class="ph-img"><img src="img/mercredi.jpg" alt="" style="object-position:60% 30%"></div>
   </div></section>
   <div class="frise" aria-hidden="true"></div>
-  <section class="band"><div class="wrap">
+  <section class="band"><div class="wrap fb-wrap">
+    <div class="fb-txt">
+      <span class="eyebrow">En direct de Facebook</span>
+      <h2>Les dernières publications de la fédération.</h2>
+      <p>Programmes, activités, appels à candidatures&nbsp;: tout ce que nous publions sur notre page Facebook s'affiche ici automatiquement.</p>
+      <div class="btns-row"><a class="btn btn-brand" href="https://www.facebook.com/share/1MNg3ECK61/?mibextid=wwXIfr" target="_blank" rel="noopener">Suivre la page Facebook</a><a class="btn btn-ghost" href="https://www.tiktok.com/@federationfjdeci1" target="_blank" rel="noopener">TikTok</a></div>
+    </div>
+    <div class="fb-box" id="fb-box" data-href="https://www.facebook.com/profile.php?id=100064049640078">
+      <p class="fb-fallback">Le fil ne s'affiche pas&nbsp;? <a href="https://www.facebook.com/share/1MNg3ECK61/?mibextid=wwXIfr" target="_blank" rel="noopener">Ouvrez notre page Facebook</a>.</p>
+    </div>
+  </div></section>
+
+  <section class="band actus"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Conseils et inspiration</span><h2>Le mot de la présidente et Le Mercredi des Entrepreneures.</h2></div>
     <div class="actu-grid" id="all-actus"></div>
   </div></section>
 </div>
@@ -1780,7 +1803,19 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     t.addEventListener('click',function(){window.showCat(t.id.slice(4));var bar=document.getElementById('activites-tabs');if(bar.getBoundingClientRect().top<0)bar.scrollIntoView();});
     t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=ctabs[(i+1)%ctabs.length];else if(e.key==='ArrowLeft')n=ctabs[(i-1+ctabs.length)%ctabs.length];if(n){e.preventDefault();window.showCat(n.id.slice(4),true);}});
   });
+
+  /* ---------- Fil Facebook (chargé seulement sur la page Actualités) ---------- */
+  var fbBox=document.getElementById('fb-box'), fbDone=false;
+  function loadFb(){
+    if(fbDone||!fbBox||views.actualites.hidden)return; fbDone=true;
+    var w=Math.max(280,Math.min(500,Math.floor(fbBox.clientWidth))), h=760;
+    var src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(fbBox.dataset.href)+'&tabs=timeline&width='+w+'&height='+h+'&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false';
+    var f=document.createElement('iframe'); f.src=src; f.width=w; f.height=h; f.title='Publications de la page Facebook de la FJDE-CI'; f.loading='lazy'; f.setAttribute('allow','encrypted-media; clipboard-write; picture-in-picture'); f.style.border='0';
+    fbBox.insertBefore(f,fbBox.firstChild);
+  }
+  window.addEventListener('hashchange',function(){setTimeout(loadFb,50);});
   route();
+  setTimeout(loadFb,50);
 })();
 </script>
 
