@@ -787,6 +787,37 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .fb-fallback{font-size:.85rem;color:var(--muted);text-align:center;padding:6px 8px}
 .fb-fallback a{color:var(--brand-ink);font-weight:700}
 @media (max-width:900px){.fb-wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Médias */
+.ph-cover{aspect-ratio:4/5;border-radius:var(--r-lg)}
+.mag-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.mag-txt h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin:14px 0 14px}
+.mag-txt>p{color:var(--muted)}
+.mag-txt>p+p{margin-top:12px}
+.mag-sub{font-family:var(--f-body);font-size:1.02rem;font-weight:800;letter-spacing:0;margin-top:22px}
+.mag-tags{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mag-tags li{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--brand-deep);color:var(--gold)}
+.mag-issues{display:grid;gap:18px;position:sticky;top:100px}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cover{padding:0;border:0;background:none;text-align:left;cursor:zoom-in;font:inherit;color:inherit;display:grid;gap:10px}
+.cover img{width:100%;aspect-ratio:1040/1425;object-fit:cover;border-radius:var(--r-sm);box-shadow:var(--shadow);transition:transform .3s ease}
+.cover:hover img{transform:translateY(-4px) rotate(-1deg)}
+.cover span{display:grid;gap:2px;font-weight:700;font-size:.92rem;line-height:1.3}
+.cover b{font-family:var(--f-display);color:var(--gold-ink);font-size:1.1rem}
+.cover small{font-weight:500;color:var(--muted);font-size:.82rem}
+.mag-issues .btn{justify-self:start}
+@media (max-width:900px){.mag-grid{grid-template-columns:minmax(0,1fr)}.mag-issues{position:static}}
+.video-box{min-width:0}
+.video-box video{width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);background:#000;box-shadow:var(--shadow);display:block}
+.video-cap{font-size:.85rem;color:var(--muted);margin-top:10px}
+.media-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
+.media-home h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin:14px 0 14px}
+.media-home p{color:var(--muted);max-width:54ch}
+.media-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mc img{width:100%;border-radius:var(--r-sm);box-shadow:var(--shadow);transition:transform .3s ease}
+.mc:nth-child(1) img{transform:rotate(-3deg)}.mc:nth-child(2) img{transform:rotate(2deg) translateY(18px)}
+.mc:hover img{transform:none}
+@media (max-width:860px){.media-home{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <!-- Pictogrammes -->
@@ -842,7 +873,14 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       </div>
       <a href="#activites" data-page="activites">Nos activités</a>
       <a href="#annuaire" data-page="annuaire">Annuaire</a>
-      <a href="#actualites" data-page="actualites">Actualités</a>
+      <div class="has-sub">
+        <button type="button" class="sub-btn" aria-expanded="false" data-group="actualites magazine">Médias</button>
+        <div class="sub">
+          <a href="#actualites" data-page="actualites">Actualités</a>
+          <a href="#magazine" data-page="magazine">Magazine Leader au Féminin</a>
+          <a href="#emission">À la rencontre d'une leader</a>
+        </div>
+      </div>
       <a href="#contact" data-page="contact">Contact</a>
       <a class="btn btn-gold" href="#adhesion" data-page="adhesion">Adhérer</a>
     </nav>
@@ -939,6 +977,19 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <a class="act" href="#institutions-partenaires"><figure><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:55% 30%"></figure><div><span class="chip">3 temps forts</span><h3>Institutions et partenaires</h3><p>Le programme IMPULSE FEMME avec le Ministère, les cérémonies officielles et les rencontres diplomatiques.</p></div></a>
     </div>
     <div style="margin-top:28px"><a class="btn btn-ghost" href="#activites">Toutes nos activités</a></div>
+  </div></section>
+
+  <section class="band media-band"><div class="wrap media-home">
+    <div>
+      <span class="eyebrow">Nos médias</span>
+      <h2>Mettre en lumière les femmes <em class="gold">leaders</em>.</h2>
+      <p>Avec le magazine <strong>Leader au Féminin</strong> et l'émission <strong>À la rencontre d'une leader</strong>, la fédération raconte les parcours et les réussites des femmes entrepreneures de Côte d'Ivoire.</p>
+      <div class="btns-row"><a class="btn btn-brand" href="#magazine">Découvrir le magazine</a><a class="btn btn-ghost" href="#emission">Voir l'émission</a></div>
+    </div>
+    <div class="media-covers">
+      <a href="#magazine" class="mc"><img src="img/magazine-n01.jpg" alt="Couverture du N°01 de Leader au Féminin"></a>
+      <a href="#magazine" class="mc"><img src="img/magazine-n02.jpg" alt="Couverture du N°02 de Leader au Féminin"></a>
+    </div>
   </div></section>
 
   <section class="band partners-band"><div class="wrap">
@@ -1554,6 +1605,60 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   </div></section>
 </div>
 
+<!-- ===================== MÉDIAS ===================== -->
+<div class="view" data-view="magazine" data-title="Magazine Leader au Féminin" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Médias</span><span>/</span><span>Leader au Féminin</span></nav>
+      <h1>Magazine <em>Leader au Féminin</em>.</h1>
+      <p>Des femmes d'action, des parcours inspirants, des réussites extraordinaires.</p></div>
+    <div class="ph-img ph-cover"><img src="img/magazine-n02.jpg" alt="" style="object-position:50% 0%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band"><div class="wrap mag-grid">
+    <div class="mag-txt">
+      <span class="eyebrow">Le magazine de la FJDE-CI</span>
+      <h2>Valoriser le leadership <em class="gold">féminin</em>.</h2>
+      <p class="evt-lead">Le magazine LEADER AU FÉMININ, porté par la Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire (FJDE-CI), a pour objectif de valoriser le leadership féminin, de promouvoir l'entrepreneuriat des femmes et de mettre en lumière les parcours, les initiatives et les réussites des femmes entrepreneures de Côte d'Ivoire.</p>
+      <p>Il se veut une plateforme d'information, d'inspiration, de formation et de promotion des opportunités économiques offertes aux femmes.</p>
+      <h3 class="mag-sub">À travers ses différentes rubriques, le magazine ambitionne de&nbsp;:</h3>
+      <ul class="ticks">
+        <li>Valoriser les femmes entrepreneures et leurs parcours inspirants.</li>
+        <li>Promouvoir l'entrepreneuriat féminin dans tous les secteurs d'activité.</li>
+        <li>Partager des connaissances en gestion d'entreprise, finances, leadership et développement personnel.</li>
+        <li>Informer sur les opportunités de financement, de formation et de partenariats.</li>
+        <li>Encourager l'autonomisation économique des femmes.</li>
+        <li>Créer un réseau de visibilité pour les femmes leaders et les initiatives entrepreneuriales.</li>
+      </ul>
+      <ul class="mag-tags"><li>Leadership</li><li>Entreprenariat</li><li>Formation</li><li>Financement</li><li>Audace</li></ul>
+    </div>
+    <div class="mag-issues">
+      <span class="eyebrow">Les numéros</span>
+      <div class="covers">
+        <button type="button" class="cover" data-src="img/magazine-n01.jpg" data-cap="Leader au Féminin N°01, décembre 2026 : Laetitia Gadegbeku épouse Ouattara, du marketing aux mines d'or"><img src="img/magazine-n01.jpg" alt="Couverture du N°01 de Leader au Féminin : portrait de Laetitia Gadegbeku épouse Ouattara"><span><b>N°01</b>Laetitia Gadegbeku épouse Ouattara<small>Du marketing aux mines d'or</small></span></button>
+        <button type="button" class="cover" data-src="img/magazine-n02.jpg" data-cap="Leader au Féminin N°02, décembre 2026 : Alice Gnapa, des marques Aliwax et Alikids"><img src="img/magazine-n02.jpg" alt="Couverture du N°02 de Leader au Féminin : portrait d'Alice Gnapa"><span><b>N°02</b>Alice Gnapa<small>Après Aliwax, sa marque Alikids dédiée aux enfants</small></span></button>
+      </div>
+      <a class="btn btn-brand" href="#contact" data-objet="Magazine Leader au Féminin">Proposer un portrait ou un partenariat</a>
+    </div>
+  </div></section>
+
+  <section class="band actus" id="emission"><div class="wrap evt-feature">
+    <div class="evt-txt">
+      <span class="eyebrow">L'émission</span>
+      <h2>À la rencontre d'une <em class="gold">leader</em></h2>
+      <p class="evt-lead">Une émission inspirante qui met en lumière les jeunes dames entrepreneures de Côte d'Ivoire et d'Afrique.</p>
+      <ul class="mag-tags"><li>Elles entreprennent</li><li>Elles innovent</li><li>Elles changent l'Afrique</li></ul>
+      <p style="margin-top:16px">Dans cet épisode&nbsp;: <strong>Mme Keita</strong>, entrepreneure, nous ouvre les portes de son activité.</p>
+    </div>
+    <div class="video-box">
+      <video controls preload="none" playsinline poster="img/emission-keita.jpg" aria-label="À la rencontre d'une leader : épisode avec Mme Keita, entrepreneure">
+        <source src="video/rencontre-leader-mme-keita.mp4" type="video/mp4">
+      </video>
+      <p class="video-cap">À la rencontre d'une leader · Mme Keita, entrepreneure · 3 min 27</p>
+    </div>
+  </div></section>
+</div>
+
 <!-- ===================== PARTENAIRES ===================== -->
 <div class="view" data-view="partenaires" data-title="Partenaires" hidden>
   <section class="page-hero"><div class="wrap">
@@ -1628,7 +1733,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <div class="field"><label for="c-nom">Nom</label><input id="c-nom" required autocomplete="name"></div>
         <div class="field"><label for="c-mail">E-mail ou téléphone</label><input id="c-mail" required></div>
       </div>
-      <div class="field"><label for="c-obj">Objet</label><select id="c-obj"><option>Je souhaite adhérer</option><option>Programme Impulsion 2027</option><option>Programme ÉQUILIBRE</option><option>Accueillir la caravane ÉQUILIBRE dans ma ville ou commune</option><option>Je souhaite devenir partenaire</option><option>Presse et médias</option><option>Autre demande</option></select></div>
+      <div class="field"><label for="c-obj">Objet</label><select id="c-obj"><option>Je souhaite adhérer</option><option>Programme Impulsion 2027</option><option>Programme ÉQUILIBRE</option><option>Accueillir la caravane ÉQUILIBRE dans ma ville ou commune</option><option>Je souhaite devenir partenaire</option><option>Presse et médias</option><option>Magazine Leader au Féminin</option><option>Autre demande</option></select></div>
       <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
       <button class="btn btn-brand" type="submit">Envoyer le message</button>
       <p class="msg-ok" id="ct-ok" hidden>Votre message est prêt. Dans la version en ligne, il sera transmis à la fédération et vous recevrez un accusé de réception.</p>
@@ -1649,7 +1754,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <a class="soc" href="tel:+2250715719442" aria-label="Appeler" title="+225 07 15 71 94 42"><svg><use href="#s-tel"/></svg></a>
       </div></div>
       <div><h4>La fédération</h4><ul><li><a href="#federation">Qui sommes-nous</a></li><li><a href="#gouvernance">Gouvernance</a></li><li><a href="#partenaires">Partenaires</a></li><li><a href="#impulsion">Impulsion 2027</a></li><li><a href="#equilibre-programme">ÉQUILIBRE</a></li></ul></div>
-      <div><h4>Le réseau</h4><ul><li><a href="#adhesion">Devenir adhérente</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#activites">Nos activités</a></li><li><a href="#actualites">Actualités</a></li></ul></div>
+      <div><h4>Le réseau</h4><ul><li><a href="#adhesion">Devenir adhérente</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#activites">Nos activités</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#magazine">Magazine Leader au Féminin</a></li></ul></div>
       <div><h4>Nous joindre</h4><ul><li>Cocody Angré 8<sup>e</sup> tranche, Star 10</li><li>Orange&nbsp;: <a href="tel:+2250715719442">07 15 71 94 42</a> · <a href="tel:+2250712584204">07 12 58 42 04</a></li><li>Moov&nbsp;: <a href="tel:+2250140644034">01 40 64 40 34</a> · <a href="tel:+2250151709325">01 51 70 93 25</a></li><li><a href="mailto:federationfjdeci@gmail.com">federationfjdeci@gmail.com</a></li><li><a href="https://www.facebook.com/share/1MNg3ECK61/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@federationfjdeci1" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 FJDE-CI · Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</span><span>Des femmes compétentes, une économie meilleure&nbsp;!</span></div>
@@ -1675,7 +1780,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     var h=(location.hash||'').slice(1); var target=null;
     var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
     var alias2={equilibre:'equilibre-programme',galerie:'activites'}; if(alias2[h])h=alias2[h];
-    var anchors={formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion'};
+    var anchors={emission:'magazine',formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion'};
     document.querySelectorAll('.cat-panel section[id]').forEach(function(x){anchors[x.id]='activites';});
     if(anchors[h]){target=h;h=anchors[h];}
     if(target&&window.showCat){var el=document.getElementById(target);var pn=el&&(el.classList.contains('cat-panel')?el:el.closest('.cat-panel'));if(!pn&&document.getElementById('panel-'+target))pn=document.getElementById('panel-'+target);if(pn){window.showCat(pn.id.replace('panel-',''));if(pn.id==='panel-'+target)target='cat-anchor';}}
