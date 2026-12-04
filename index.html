@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="img/symbole.png">
+<meta property="og:title" content="FJDE-CI · Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire">
+<meta property="og:image" content="img/logo.png">
+<title>FJDE-CI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire : former, connecter, financer et propulser les jeunes femmes qui entreprennent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap">
+<style>
+/* Mise en page : colonne éditoriale large, rythmée par des bandes violettes pleine largeur,
+   la frise de triangles du collier du logo comme séparateur, et des photos réelles en arches. */
+:root{
+  --bg:#FBF8F4; --surface:#FFFFFF; --soft:#F4ECF6; --ink:#22112C; --muted:#665770; --line:#E6DAEA;
+  --brand:#4D096C; --brand-deep:#2E0542; --brand-ink:#4D096C; --on-brand:#FFFFFF; --on-brand-muted:#D9C6E4;
+  --gold:#F2AA1E; --gold-ink:#93600A; --on-gold:#2A0640; --rose:#C2185B;
+  --header-bg:rgba(251,248,244,.88); --overlay:rgba(26,6,36,.72);
+  --shadow:0 22px 44px -28px rgba(46,5,66,.55);
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-script:"Kaushan Script", "Brush Script MT", "Segoe Script", cursive;
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --wrap:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140A1A; --surface:#1D1124; --soft:#26162F; --ink:#F3EAF6; --muted:#B8A6C3; --line:#3A2643;
+    --brand:#45095F; --brand-deep:#260536; --brand-ink:#DDBBF0; --on-brand:#FFFFFF; --on-brand-muted:#D9C6E4;
+    --gold:#F2AA1E; --gold-ink:#F5C463; --on-gold:#2A0640; --rose:#F06292;
+    --header-bg:rgba(20,10,26,.88); --overlay:rgba(8,2,12,.8);
+    --shadow:0 22px 44px -28px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140A1A; --surface:#1D1124; --soft:#26162F; --ink:#F3EAF6; --muted:#B8A6C3; --line:#3A2643;
+  --brand:#45095F; --brand-deep:#260536; --brand-ink:#DDBBF0; --on-brand:#FFFFFF; --on-brand-muted:#D9C6E4;
+  --gold:#F2AA1E; --gold-ink:#F5C463; --on-gold:#2A0640; --rose:#F06292;
+  --header-bg:rgba(20,10,26,.88); --overlay:rgba(8,2,12,.8);
+  --shadow:0 22px 44px -28px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--header-bg)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.band{padding-block:clamp(64px,9vw,112px)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+.section-head{display:grid;gap:14px;max-width:720px;margin-bottom:clamp(32px,5vw,52px)}
+.section-head h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+.section-head p{color:var(--muted);font-size:1.06rem;max-width:62ch}
+.script{font-family:var(--f-script);font-weight:400;letter-spacing:0}
+em.gold{font-style:italic;color:var(--gold-ink);font-weight:500}
+
+/* Frise de triangles du collier */
+.frise{height:16px;background:linear-gradient(90deg,var(--brand) 50%,var(--gold) 50%) 0 0/32px 100%;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 16L8 0L16 16Z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 16L8 0L16 16Z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x}
+.frise.flip{transform:scaleY(-1)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 .98rem/1 var(--f-body);padding:16px 24px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--on-gold)}
+.btn-gold:hover{background:var(--gold-ink);color:var(--surface)}
+.btn-brand{background:var(--brand);color:var(--on-brand)}
+.btn-brand:hover{background:var(--brand-deep)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--brand-ink);color:var(--brand-ink)}
+.btn svg{width:18px;height:18px}
+
+/* En-tête */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--header-bg);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:20px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-badge{width:46px;height:46px;border-radius:50%;background:#FBF5EC;display:grid;place-items:center;border:1px solid var(--line)}
+.brand-badge img{width:30px}
+.brand b{font-family:var(--f-body);font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--brand-ink);display:block;line-height:1.1}
+.brand small{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.02em;line-height:1.2;max-width:190px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{font-weight:600;font-size:.93rem;text-decoration:none;padding:10px 12px;border-radius:999px;color:var(--ink)}
+.nav a:hover{color:var(--brand-ink);background:var(--soft)}
+.nav .btn{margin-left:10px;padding:12px 20px}
+.menu-btn{display:none;margin-left:auto;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:700 .9rem var(--f-body);cursor:pointer;align-items:center;gap:8px}
+@media (max-width:1140px){
+  .brand small{display:none}
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);
+    padding:12px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+  .nav:not(.open){display:none}
+  .nav a{padding:14px 12px}
+  .nav .btn{margin:8px 0 0}
+}
+
+/* Hero */
+.hero{padding-block:clamp(40px,7vw,88px) clamp(56px,8vw,104px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.1rem);font-weight:600;margin-top:22px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-ink)}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:52ch;margin-top:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-proof div{display:grid;gap:2px}
+.hero-proof b{font-family:var(--f-display);font-size:2rem;font-weight:600;color:var(--brand-ink);line-height:1;font-variant-numeric:lining-nums}
+.hero-proof span{font-size:.86rem;color:var(--muted);max-width:18ch;line-height:1.35}
+.hero-visual{position:relative;justify-self:center;width:min(100%,500px);padding-bottom:36px}
+.arch{aspect-ratio:4/5;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;background:var(--soft);box-shadow:var(--shadow)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero-visual .ring{position:absolute;inset:-18px -18px auto auto;width:62%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold);opacity:.7;z-index:-1}
+.hero-round{position:absolute;left:-28px;bottom:0;width:38%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--bg);box-shadow:var(--shadow)}
+.hero-round img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+.hero-tag{position:absolute;right:-8px;bottom:56px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 20px;box-shadow:var(--shadow);transform:rotate(-3deg)}
+.hero-tag .script{font-size:1.45rem;color:var(--brand-ink);line-height:1.1;display:block}
+.hero-tag small{font-size:.74rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+@media (max-width:880px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-visual{width:min(100%,420px);margin-top:8px}
+  .hero-round{left:-6px}
+  .hero-tag{right:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.32s}
+  @keyframes rise{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+/* Mission */
+.mission{background:var(--brand);color:var(--on-brand);position:relative}
+.mission .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(32px,6vw,88px);align-items:center}
+.mission .eyebrow{color:var(--gold)}
+.mission blockquote{margin:22px 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.45rem,2.6vw,2.05rem);line-height:1.32;letter-spacing:-.01em}
+.mission blockquote::before{content:"«\00a0";color:var(--gold)}
+.mission blockquote::after{content:"\00a0»";color:var(--gold)}
+.big300{display:grid;gap:8px;justify-items:start;padding-left:clamp(0px,3vw,40px);border-left:1px solid rgba(255,255,255,.22)}
+.big300 b{font-family:var(--f-display);font-size:clamp(5.5rem,12vw,9.5rem);font-weight:600;line-height:.85;color:var(--gold);letter-spacing:-.04em}
+.big300 strong{font-size:1.1rem;font-weight:700;line-height:1.3;max-width:16ch}
+.big300 span{font-size:.92rem;color:var(--on-brand-muted)}
+@media (max-width:820px){.mission .wrap{grid-template-columns:1fr}.big300{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.22);padding-top:28px}}
+
+/* Axes */
+.axes-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,3vw,32px);align-items:stretch}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,20px)}
+.axe{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px 30px;display:grid;gap:14px;align-content:start;transition:transform .25s ease,border-color .25s ease}
+.axe:hover{transform:translateY(-4px);border-color:var(--gold)}
+.pastille{width:58px;height:58px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.pastille svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.axe h3{font-size:1.7rem}
+.axe p{color:var(--muted)}
+.axe p .script{color:var(--brand-ink);font-size:1.12rem}
+.axes-photo{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:340px;background:var(--soft)}
+.axes-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.axes-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:var(--header-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:var(--r-sm);padding:10px 14px;font-size:.84rem;font-weight:600}
+@media (max-width:900px){.axes-grid{grid-template-columns:1fr}.axes-photo{min-height:420px}}
+@media (max-width:560px){.axes{grid-template-columns:1fr}}
+
+/* Avantages + carte */
+.avantages{background:var(--soft)}
+.av-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.av-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.av-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.av-list li:last-child{border-bottom:0}
+.av-ico{width:44px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
+.av-ico svg{width:22px;height:22px;stroke:var(--brand-ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.av-list h3{font-family:var(--f-body);font-size:1.05rem;font-weight:700;letter-spacing:0}
+.av-list p{color:var(--muted);font-size:.96rem;margin-top:2px}
+.carte-zone{display:grid;justify-items:center;gap:18px}
+.carte{width:min(100%,420px);aspect-ratio:1.586;border-radius:22px;background:#3B0754;color:#FFFFFF;position:relative;overflow:hidden;box-shadow:0 34px 60px -30px rgba(46,5,66,.75);transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.carte:hover{transform:rotate(0) scale(1.02)}
+.carte::before{content:"";position:absolute;width:75%;aspect-ratio:1;right:-22%;top:-38%;border-radius:50%;background:#5A1580}
+.carte .frise{position:absolute;left:0;right:0;bottom:18px;height:14px;background:linear-gradient(90deg,#F2AA1E 50%,#FFD27A 50%) 0 0/28px 100%;-webkit-mask-size:14px 14px;mask-size:14px 14px}
+.carte-in{position:absolute;inset:0;padding:22px 24px 44px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto}
+.carte-logo{display:flex;align-items:center;gap:10px}
+.carte-logo img{width:34px}
+.carte-logo b{font-weight:800;letter-spacing:.04em;font-size:1rem}
+.carte-logo small{display:block;font-size:.58rem;opacity:.8;letter-spacing:.08em;text-transform:uppercase}
+.carte-kind{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#F2C25E;font-weight:700;text-align:right;align-self:start}
+.carte-name{grid-column:1/2;align-self:end;display:grid;gap:2px}
+.carte-name .script{font-size:1.55rem;color:#FFFFFF;line-height:1.1}
+.carte-name small{font-size:.66rem;letter-spacing:.08em;opacity:.85;font-variant-numeric:tabular-nums}
+.carte-qr{grid-column:2;grid-row:2/4;align-self:end;background:#FFFFFF;border-radius:10px;padding:6px;width:86px;height:86px}
+.carte-qr svg{width:100%;height:100%;color:#2A0640}
+.carte-note{font-size:.84rem;color:var(--muted);text-align:center;max-width:36ch}
+@media (max-width:900px){.av-grid{grid-template-columns:1fr}.carte-zone{order:-1}}
+
+/* Présidente */
+.pres-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,88px);align-items:center}
+.pres-photo{position:relative}
+.pres-photo .arch{aspect-ratio:4/5}
+.pres-photo .arch img{object-position:72% 20%}
+.pres-photo::after{content:"";position:absolute;left:-16px;bottom:-16px;width:46%;height:46%;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);border-bottom-left-radius:var(--r-lg);pointer-events:none}
+.pres-quote{font-family:var(--f-display);font-size:clamp(1.4rem,2.4vw,1.95rem);font-weight:400;line-height:1.38;margin:22px 0 0}
+.pres-quote::before{content:"\201C";display:block;font-size:4.5rem;line-height:.6;color:var(--gold);margin-bottom:10px}
+.pres-sign{margin-top:28px;display:grid;gap:0}
+.pres-sign .script{font-size:2.2rem;color:var(--brand-ink);line-height:1.1}
+.pres-sign small{font-weight:700;color:var(--muted);letter-spacing:.04em}
+.pres-ask{margin-top:24px;padding:18px 20px;background:var(--soft);border-radius:var(--r-md);color:var(--muted);font-size:.98rem}
+.pres-ask b{color:var(--ink)}
+@media (max-width:860px){.pres-grid{grid-template-columns:1fr}.pres-photo{max-width:420px}}
+
+/* Équipe */
+.equipe{padding-top:0}
+.equipe-card{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.equipe-card figure{margin:0;min-height:360px;position:relative;background:var(--soft)}
+.equipe-card figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.equipe-txt{padding:clamp(28px,4vw,52px);display:grid;gap:18px;align-content:center}
+.equipe-txt h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.roles{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;counter-reset:r}
+.roles li{display:flex;align-items:center;gap:14px;font-weight:600}
+.roles li span{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);min-width:74px}
+@media (max-width:820px){.equipe-card{grid-template-columns:1fr}.equipe-card figure{min-height:0;aspect-ratio:1}}
+
+/* Annuaire */
+.annuaire{background:var(--surface);border-block:1px solid var(--line)}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:22px}
+.field{display:grid;gap:6px}
+.field label{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;font:500 1rem var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;transition:border-color .2s}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-ink);box-shadow:0 0 0 4px var(--soft)}
+.dir-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dir-card{border:1px solid var(--line);border-radius:var(--r-md);padding:22px;display:grid;gap:10px;align-content:start;background:var(--bg)}
+.dir-top{display:flex;align-items:center;gap:12px}
+.dir-mono{width:46px;height:46px;border-radius:50%;background:var(--brand);color:var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:1.15rem;flex:none}
+.dir-card h3{font-family:var(--f-body);font-size:1.02rem;font-weight:700;letter-spacing:0;line-height:1.3}
+.dir-meta{font-size:.82rem;color:var(--muted)}
+.dir-card p{font-size:.94rem;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--brand-ink);justify-self:start}
+.chip.ex{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.dir-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.dir-foot a{font-size:.88rem;font-weight:700;color:var(--brand-ink);text-decoration:none}
+.dir-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:var(--r-md)}
+.dir-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px}
+.dir-bar p{color:var(--muted);font-size:.94rem}
+@media (max-width:960px){.dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.filters{grid-template-columns:1fr}.dir-grid{grid-template-columns:1fr}}
+
+/* Agenda */
+.agenda-list{display:grid;gap:14px}
+.ev{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:center;padding:24px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md)}
+.ev-when{font-family:var(--f-display);font-size:1.25rem;font-weight:600;color:var(--brand-ink);line-height:1.15}
+.ev-when small{display:block;font-family:var(--f-body);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);margin-top:4px}
+.ev h3{font-family:var(--f-body);font-size:1.1rem;font-weight:700;letter-spacing:0}
+.ev p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.ev.rose{border-left:4px solid var(--rose)}
+@media (max-width:760px){.ev{grid-template-columns:1fr;gap:10px}}
+
+/* Actualités */
+.actus{background:var(--soft)}
+.actu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.actu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;transition:transform .25s ease}
+.actu:hover{transform:translateY(-4px)}
+.actu-img{aspect-ratio:1;overflow:hidden;background:var(--soft)}
+.actu-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.actu:hover .actu-img img{transform:scale(1.04)}
+.actu-txt{padding:18px 18px 22px;display:grid;gap:8px;align-content:start}
+.actu-txt h3{font-family:var(--f-body);font-size:1rem;font-weight:700;letter-spacing:0;line-height:1.35}
+@media (max-width:1000px){.actu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.actu-grid{grid-template-columns:1fr}}
+
+/* Galerie */
+.gal{columns:3 260px;column-gap:16px}
+.gal button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:var(--soft);border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;break-inside:avoid;position:relative;color:inherit;font:inherit}
+.gal img{width:100%;height:auto;transition:transform .6s ease}
+.gal button:hover img{transform:scale(1.03)}
+.gal span{position:absolute;left:10px;right:10px;bottom:10px;background:var(--header-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:10px;padding:8px 12px;font-size:.82rem;font-weight:600;text-align:left;color:var(--ink)}
+
+/* Adhésion */
+.adherer{background:var(--brand-deep);color:var(--on-brand)}
+.adh-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.adherer .eyebrow{color:var(--gold)}
+.adherer h2{font-size:clamp(2rem,4.2vw,3.1rem);margin-top:14px}
+.adherer .intro{color:var(--on-brand-muted);margin-top:16px;max-width:46ch}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.steps li b{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-weight:600}
+.steps h3{font-family:var(--f-body);font-size:1.02rem;font-weight:700;letter-spacing:0}
+.steps p{color:var(--on-brand-muted);font-size:.93rem}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pay span{font-size:.76rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:var(--on-brand)}
+.form-card{background:var(--surface);color:var(--ink);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,38px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.progress{display:flex;gap:8px;margin-bottom:24px}
+.progress i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.progress i.on{background:var(--gold)}
+.step-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.step-title h3{font-size:1.45rem}
+.step-title small{color:var(--muted);font-weight:700;font-size:.8rem;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.check{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:.9rem;color:var(--muted)}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand)}
+.recap{background:var(--soft);border-radius:var(--r-sm);padding:16px 18px;display:grid;gap:6px;font-size:.92rem}
+.recap div{display:flex;justify-content:space-between;gap:16px}
+.recap dt{color:var(--muted)}
+.recap dd{margin:0;font-weight:700;text-align:right}
+.form-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.form-nav .btn{padding:14px 22px}
+.cotis{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border:1.5px dashed var(--gold);border-radius:var(--r-sm);font-size:.92rem}
+.cotis b{color:var(--gold-ink)}
+.done{text-align:center;display:grid;gap:14px;justify-items:center;padding:20px 0}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.done .tick svg{width:30px;height:30px;stroke:var(--on-gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done p{color:var(--muted);max-width:40ch}
+.demo-note{font-size:.78rem;color:var(--muted);margin-top:16px;text-align:center}
+@media (max-width:900px){.adh-grid{grid-template-columns:minmax(0,1fr)}}
+.adh-grid>*,.av-grid>*,.pres-grid>*,.ct-grid>*,.hero .wrap>*,.mission .wrap>*,.axes-grid>*{min-width:0}
+.cotis{flex-wrap:wrap}
+
+/* Partenaires */
+.part-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.part{border-top:2px solid var(--brand-ink);padding-top:22px;display:grid;gap:10px;align-content:start}
+.part h3{font-size:1.45rem}
+.part p{color:var(--muted)}
+.part-cta{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px;border-radius:var(--r-lg);background:var(--soft)}
+.part-cta p{font-family:var(--f-display);font-size:1.35rem;line-height:1.3}
+@media (max-width:820px){.part-grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--surface);border-top:1px solid var(--line)}
+.ct-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,80px)}
+.coords{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.coords li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.coords small{display:block;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.coords span{font-weight:600}
+.coords .todo{color:var(--muted);font-weight:500;font-style:italic}
+.ct-form{display:grid;gap:14px}
+.ct-form .btn{justify-self:start}
+.msg-ok{background:var(--soft);border-radius:var(--r-sm);padding:14px 16px;font-weight:600}
+@media (max-width:860px){.ct-grid{grid-template-columns:1fr}}
+
+/* Pied de page */
+.foot{background:var(--brand-deep);color:var(--on-brand);padding-block:64px 32px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+.foot-logo{width:150px}
+.foot .script{font-size:1.9rem;color:var(--gold);display:block;margin-top:18px;line-height:1.1}
+.foot h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none;color:var(--on-brand-muted)}
+.foot a:hover{color:var(--on-brand)}
+.foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.84rem;color:var(--on-brand-muted)}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+/* Visionneuse */
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);max-height:92vh;color:var(--on-brand)}
+dialog.lightbox::backdrop{background:var(--overlay);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:var(--r-md)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;color:#FFFFFF}
+.lb-bar p{font-weight:600}
+.lb-bar button{background:#FFFFFF;color:#2A0640;border:0;border-radius:999px;padding:10px 18px;font:700 .9rem var(--f-body);cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== Site en plusieurs pages ===== */
+.nav a,.nav .sub-btn{white-space:nowrap}
+@media (max-width:1280px){.brand small{display:none}}
+.view{animation:none}
+@media (prefers-reduced-motion:no-preference){.view{animation:viewIn .45s ease both}@keyframes viewIn{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+/* Menu avec sous-menu */
+.nav .has-sub{position:relative}
+.nav .sub-btn{font:600 .93rem var(--f-body);color:var(--ink);background:none;border:0;padding:10px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.nav .sub-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nav .sub-btn:hover{background:var(--soft);color:var(--brand-ink)}
+.nav .sub{position:absolute;top:100%;left:0;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px;box-shadow:var(--shadow);display:none;flex-direction:column;gap:2px}
+.nav .has-sub:hover .sub,.nav .has-sub:focus-within .sub,.nav .has-sub.open .sub{display:flex}
+.nav .sub a{border-radius:10px}
+.nav a[aria-current="page"],.nav .sub-btn.current{color:var(--brand-ink);background:var(--soft)}
+@media (max-width:1140px){
+  .nav .sub-btn{display:none}
+  .nav .sub{position:static;display:flex;border:0;box-shadow:none;padding:0;min-width:0;background:transparent}
+}
+
+/* Accueil : diaporama */
+.slider{position:relative;background:var(--brand-deep);overflow:hidden}
+.slides{display:grid}
+.slide{grid-area:1/1;position:relative;display:grid;min-height:clamp(460px,52vw,600px);opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,4,46,.94) 0%,rgba(32,4,46,.78) 42%,rgba(32,4,46,.12) 100%)}
+.slide .wrap{position:relative;z-index:1;align-self:center;width:100%;padding-block:64px 104px}
+.slide-txt{max-width:600px;color:#FFFFFF}
+.slide-txt .eyebrow{color:#F2AA1E}
+.slide-txt h1,.slide-txt h2{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:600;margin-top:18px;color:#FFFFFF}
+.slide-txt h1 em,.slide-txt h2 em{font-style:italic;font-weight:500;color:#F2AA1E}
+.slide-txt p{font-size:clamp(1.02rem,1.5vw,1.16rem);color:#E6D8EE;margin-top:20px;max-width:48ch}
+.slide-txt .hero-ctas{margin-top:30px}
+.slide-txt .btn-ghost{border-color:rgba(255,255,255,.4);color:#FFFFFF}
+.slide-txt .btn-ghost:hover{border-color:#F2AA1E;color:#F2AA1E}
+.slider-ctrl{position:absolute;z-index:2;left:0;right:0;bottom:28px}
+.slider-ctrl .wrap{display:flex;align-items:center;gap:14px}
+.dots{display:flex;gap:8px}
+.dots button{width:34px;height:5px;border-radius:5px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:#F2AA1E}
+.arrows{margin-left:auto;display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#FFFFFF;cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{border-color:#F2AA1E;color:#F2AA1E}
+.arrows svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.slide::after{background:linear-gradient(0deg,rgba(32,4,46,.96) 0%,rgba(32,4,46,.8) 55%,rgba(32,4,46,.25) 100%)}.slide .wrap{align-self:end}}
+
+/* Accueil : cartes d'accès */
+.access{position:relative;z-index:3;margin-top:-44px}
+.access-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 22px;text-decoration:none;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease}
+.acc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.acc .pastille{width:50px;height:50px}
+.acc .pastille svg{width:24px;height:24px}
+.acc h3{font-family:var(--f-body);font-size:1.08rem;font-weight:800;letter-spacing:0}
+.acc p{color:var(--muted);font-size:.93rem;line-height:1.5}
+.acc span.go{font-weight:700;font-size:.88rem;color:var(--brand-ink);display:inline-flex;gap:6px;align-items:center}
+@media (max-width:1140px){.access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.access-grid{grid-template-columns:minmax(0,1fr)}.access{margin-top:-28px}}
+
+/* Pourquoi nous rejoindre */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.why>*{min-width:0}
+.why-list{list-style:none;padding:0;margin:28px 0 30px;display:grid;gap:22px}
+.why-list li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.why-list b{font-family:var(--f-display);font-size:2.2rem;line-height:1;color:var(--gold-ink);font-weight:500;font-style:italic;min-width:1.4em}
+.why-list h3{font-family:var(--f-body);font-size:1.12rem;font-weight:800;letter-spacing:0}
+.why-list p{color:var(--muted);margin-top:3px}
+.why-photo{position:relative}
+.why-photo .arch{aspect-ratio:5/6}
+.why-photo .arch img{object-position:50% 35%}
+@media (max-width:860px){.why{grid-template-columns:minmax(0,1fr)}.why-photo{max-width:440px}}
+
+/* Teaser présidente */
+.teaser{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,48px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,40px)}
+.teaser>*{min-width:0}
+.teaser img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:72% 18%;border:4px solid var(--soft)}
+.teaser blockquote{margin:0;font-family:var(--f-display);font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.4}
+.teaser cite{display:block;margin-top:10px;font-style:normal;font-weight:700;color:var(--muted);font-size:.9rem}
+@media (max-width:820px){.teaser{grid-template-columns:minmax(0,1fr)}}
+
+/* Bandeau d'appel final */
+.cta-band{background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg);padding:clamp(32px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta-band>*{min-width:0;position:relative}
+.cta-band::before{content:"";position:absolute;right:-80px;top:-120px;width:340px;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(242,170,30,.5)}
+.cta-band h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.cta-band h2 .script{color:var(--gold);font-size:1.1em}
+.cta-band p{color:var(--on-brand-muted);margin-top:12px;max-width:52ch}
+.cta-band .btns{display:flex;flex-wrap:wrap;gap:12px}
+.cta-band .btn-ghost{border-color:rgba(255,255,255,.35);color:var(--on-brand)}
+@media (max-width:820px){.cta-band{grid-template-columns:minmax(0,1fr)}}
+
+/* En-tête des pages intérieures */
+.page-hero{background:var(--brand);color:var(--on-brand)}
+.page-hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(44px,6vw,72px)}
+.page-hero .wrap>*{min-width:0}
+.crumbs{font-size:.84rem;color:var(--on-brand-muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{color:var(--on-brand-muted);text-decoration:none}
+.crumbs a:hover{color:var(--gold)}
+.page-hero h1{font-size:clamp(2.3rem,5vw,3.8rem);margin-top:16px}
+.page-hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.page-hero p{color:var(--on-brand-muted);font-size:1.08rem;margin-top:16px;max-width:54ch}
+.ph-img{border-radius:200px 200px var(--r-lg) var(--r-lg);overflow:hidden;aspect-ratio:5/4;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ph-img img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.page-hero .wrap{grid-template-columns:minmax(0,1fr)}.ph-img{max-width:420px;aspect-ratio:16/10;border-radius:var(--r-lg)}}
+
+/* Qui sommes-nous */
+.intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,80px)}
+.intro-grid>*{min-width:0}
+.intro-grid h2{font-size:clamp(1.9rem,3.8vw,2.8rem)}
+.prose{display:grid;gap:16px;color:var(--muted);font-size:1.05rem}
+.prose strong{color:var(--ink)}
+.engage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.eng{border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr}
+.eng figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+.eng figure img{width:100%;height:100%;object-fit:cover}
+.eng div{padding:22px 24px 26px;display:grid;gap:8px;align-content:start}
+.eng h3{font-size:1.45rem}
+.eng p{color:var(--muted)}
+@media (max-width:820px){.intro-grid,.engage{grid-template-columns:minmax(0,1fr)}}
+
+/* Programmes */
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.prog:first-of-type{border-top:0}
+.prog>*{min-width:0}
+.prog:nth-of-type(even) .prog-img{order:2}
+.prog-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.prog-img img{width:100%;height:100%;object-fit:cover}
+.prog-head{display:flex;align-items:center;gap:16px}
+.prog-num{font-family:var(--f-display);font-style:italic;font-size:1.1rem;color:var(--gold-ink)}
+.prog h2{font-size:clamp(2rem,4vw,2.9rem);margin-top:12px}
+.prog h2 + .script{display:block;font-size:1.35rem;color:var(--brand-ink);margin-top:4px}
+.prog p.desc{color:var(--muted);margin-top:16px;font-size:1.04rem}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.ticks li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0640' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.prog .btn{margin-top:26px}
+@media (max-width:820px){.prog{grid-template-columns:minmax(0,1fr)}.prog:nth-of-type(even) .prog-img{order:0}}
+
+/* Gouvernance */
+.gov-note{margin-top:28px;padding:20px 24px;border:1px dashed var(--line);border-radius:var(--r-md);color:var(--muted)}
+
+/* Pages courtes */
+.lead-block{max-width:720px;margin-bottom:clamp(28px,4vw,44px);color:var(--muted);font-size:1.06rem}
+/* ---------- Impulsion 2027 & activités ---------- */
+.imp-teaser{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;background:var(--brand-deep);color:var(--on-brand);border-radius:var(--r-lg);padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+.imp-teaser .eyebrow{color:var(--gold)}
+.imp-teaser h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin:14px 0 16px}
+.imp-teaser em.gold{color:var(--gold)}
+.imp-teaser p{color:var(--on-brand-muted);max-width:52ch;margin-bottom:26px}
+.imp-teaser .btn-brand{background:var(--gold);color:var(--on-gold)}
+.imp-mini{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:relative}
+.imp-mini li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;position:relative}
+.imp-mini li:not(:last-child)::after{content:"";position:absolute;left:21px;top:52px;bottom:-12px;width:2px;background:rgba(242,170,30,.35)}
+.imp-mini b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font:700 1.05rem var(--f-display)}
+.imp-mini strong{display:block;font-size:1.04rem;line-height:1.3}
+.imp-mini span{font-size:.84rem;color:var(--on-brand-muted)}
+@media (max-width:860px){.imp-teaser{grid-template-columns:minmax(0,1fr)}}
+
+.act-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.act{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s ease,border-color .25s ease}
+.act:hover{transform:translateY(-4px);border-color:var(--gold)}
+.act figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+.act figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.act:hover figure img{transform:scale(1.04)}
+.act>div{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
+.act h3{font-size:1.35rem}
+.act p{color:var(--muted);font-size:.96rem}
+@media (max-width:960px){.act-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.act-grid{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px;display:grid;gap:8px;align-content:start}
+.fact small{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.fact p{color:var(--muted);font-size:.97rem}
+.fact p strong{color:var(--ink);font-size:1.12rem}
+.fact.big{background:var(--brand);border-color:var(--brand);color:var(--on-brand);align-content:center}
+.fact.big b{font:600 clamp(3.2rem,6vw,4.6rem)/1 var(--f-display);color:var(--gold)}
+.fact.big span{font-weight:700;color:var(--on-brand-muted)}
+@media (max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+.track{display:flex;gap:6px}
+.track [role=tab]{flex:var(--w) 1 0;min-width:0;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:14px 14px 16px;cursor:pointer;display:grid;gap:4px;transition:background-color .2s,border-color .2s,color .2s}
+.track [role=tab] small{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--gold-ink)}
+.track [role=tab] strong{font-size:.98rem;line-height:1.25;overflow-wrap:anywhere}
+.track [role=tab]:hover{border-color:var(--gold)}
+.track [role=tab][aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.track [role=tab][aria-selected=true] small{color:var(--gold)}
+.months{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--muted);margin:10px 2px 0}
+.step-panel{margin-top:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,4vw,40px)}
+.step-panel h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:10px 0 10px}
+.step-panel>div>p{color:var(--muted);font-size:1.05rem}
+.step-panel .ticks{margin:0}
+.step-kicker{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+@media (max-width:820px){
+  .track{flex-direction:column}
+  .track [role=tab]{flex:none;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .track [role=tab] small{order:2}
+  .months{display:none}
+  .step-panel{grid-template-columns:minmax(0,1fr)}
+}
+
+.results{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.results li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 20px;display:grid;gap:14px;align-content:start;font-weight:700;line-height:1.35}
+.results .pastille{width:50px;height:50px}
+.results .pastille svg{width:24px;height:24px}
+@media (max-width:1100px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.results{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+
+<!-- Pictogrammes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-former" viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6-13-6z"/><path d="M9 15v6c0 2 3.2 4 7 4s7-2 7-4v-6"/><path d="M29 12v7"/></symbol>
+  <symbol id="i-connecter" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="21" cy="11" r="4"/><path d="M4 25c0-4 3.1-7 7-7 2 0 3.8.8 5 2.1"/><path d="M28 25c0-4-3.1-7-7-7-2 0-3.8.8-5 2.1"/></symbol>
+  <symbol id="i-financer" viewBox="0 0 32 32"><circle cx="19" cy="10" r="5.5"/><path d="M19 7.5v5M17.3 9h2.9a1 1 0 010 2h-2.4"/><path d="M3 21h4.5l5 2.5h6.5l8-5.2c-1-1.4-2.8-1.6-4.1-.8L18 20h-4.5"/><path d="M7.5 21h5"/></symbol>
+  <symbol id="i-propulser" viewBox="0 0 32 32"><path d="M16 3c4 2.8 6.4 8 5 14.5L16 21l-5-3.5C9.6 11 12 5.8 16 3z"/><circle cx="16" cy="12" r="2.2"/><path d="M11 17.5l-4 2.8 1.5 4 4.3-1.5"/><path d="M21 17.5l4 2.8-1.5 4-4.3-1.5"/><path d="M14 24.5l2 4 2-4"/></symbol>
+  <symbol id="i-fed" viewBox="0 0 32 32"><path d="M16 4c3 0 5 2.4 5 5.2 0 3-2.2 5.3-5 5.3s-5-2.3-5-5.3C11 6.4 13 4 16 4z"/><path d="M6 28c.8-6 4.6-9.5 10-9.5S25.2 22 26 28"/><path d="M11 6.5c2.5-1.8 7.5-1.8 10 0"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 32 32"><path d="M4 18h5l6 3h6c1.2 0 1.2-2 0-2h-5"/><path d="M9 18v8"/><path d="M15 26h7l7-6c-.8-1.2-2.4-1.4-3.5-.6L21 23"/><path d="M20 4l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 32 32"><rect x="3" y="9" width="19" height="15" rx="3"/><path d="M22 14l7-4v13l-7-4"/><circle cx="12.5" cy="16.5" r="3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 23H20v-5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 011-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v3a2 2 0 01-2 2A15 15 0 013 5a2 2 0 012-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="FJDE-CI, page d'accueil">
+      <span class="brand-badge"><img src="img/symbole.png" alt=""></span>
+      <span><b>FJDE-CI</b><small>Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</small></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" data-page="accueil">Accueil</a>
+      <div class="has-sub" id="sub-fed">
+        <button type="button" class="sub-btn" aria-expanded="false" data-group="federation gouvernance partenaires">La fédération</button>
+        <div class="sub">
+          <a href="#federation" data-page="federation">Qui sommes-nous</a>
+          <a href="#gouvernance" data-page="gouvernance">Gouvernance</a>
+          <a href="#partenaires" data-page="partenaires">Partenaires</a>
+        </div>
+      </div>
+      <a href="#impulsion" data-page="impulsion">Impulsion 2027</a>
+      <a href="#activites" data-page="activites">Nos activités</a>
+      <a href="#annuaire" data-page="annuaire">Annuaire</a>
+      <a href="#actualites" data-page="actualites">Actualités</a>
+      <a href="#contact" data-page="contact">Contact</a>
+      <a class="btn btn-gold" href="#adhesion" data-page="adhesion">Adhérer</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== ACCUEIL ===================== -->
+<div class="view" data-view="accueil" data-title="Accueil">
+  <section class="slider" aria-roledescription="carrousel" aria-label="Messages de la fédération">
+    <div class="slides">
+      <div class="slide on" aria-roledescription="diapositive" aria-label="1 sur 3">
+        <img src="img/panel.jpg" alt="" style="object-position:55% 30%">
+        <div class="wrap"><div class="slide-txt">
+          <span class="eyebrow">Programme Impulsion 2027</span>
+          <h1>Un an pour faire <em>grandir</em> leur activité.</h1>
+          <p>300 jeunes dames entrepreneures accompagnées, formées et financées, de janvier à décembre 2027.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#impulsion">Découvrir le programme</a><a class="btn btn-ghost" href="#activites">Nos activités</a></div>
+        </div></div>
+      </div>
+      <div class="slide" aria-roledescription="diapositive" aria-label="2 sur 3">
+        <img src="img/hero-communaute.jpg" alt="" style="object-position:62% 40%">
+        <div class="wrap"><div class="slide-txt">
+          <span class="eyebrow">Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</span>
+          <h2>Des femmes qui <em>osent</em> un avenir meilleur.</h2>
+          <p>Nous formons, connectons, finançons et propulsons les jeunes dames qui entreprennent en Côte d'Ivoire.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#adhesion">Devenir adhérente</a><a class="btn btn-ghost" href="#federation">Qui sommes-nous</a></div>
+        </div></div>
+      </div>
+      <div class="slide" aria-roledescription="diapositive" aria-label="3 sur 3">
+        <img src="img/ministere-2.jpg" alt="" style="object-position:50% 45%">
+        <div class="wrap"><div class="slide-txt">
+          <span class="eyebrow">Plus fortes ensemble</span>
+          <h2>Seules nous allons plus vite, <em>ensemble</em> nous allons plus loin.</h2>
+          <p>Un réseau de femmes, bien plus que des contacts : un espace de confiance où l'on s'entraide et où l'on crée des opportunités.</p>
+          <div class="hero-ctas"><a class="btn btn-gold" href="#annuaire">Voir l'annuaire</a><a class="btn btn-ghost" href="#partenaires">Devenir partenaire</a></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="slider-ctrl"><div class="wrap">
+      <div class="dots" id="dots"><button type="button" aria-label="Message 1" aria-current="true"></button><button type="button" aria-label="Message 2"></button><button type="button" aria-label="Message 3"></button></div>
+      <div class="arrows"><button type="button" id="s-prev" aria-label="Message précédent"><svg><use href="#i-left"/></svg></button><button type="button" id="s-next" aria-label="Message suivant"><svg><use href="#i-right"/></svg></button></div>
+    </div></div>
+  </section>
+
+  <section class="access"><div class="wrap"><div class="access-grid">
+    <a class="acc" href="#impulsion"><span class="pastille"><svg><use href="#i-propulser"/></svg></span><h3>Impulsion 2027</h3><p>Notre programme d'un an pour 300 entrepreneures.</p><span class="go">Voir le programme →</span></a>
+    <a class="acc" href="#federation"><span class="pastille"><svg><use href="#i-fed"/></svg></span><h3>La fédération</h3><p>Notre mission, nos axes d'action et notre équipe.</p><span class="go">Qui sommes-nous →</span></a>
+    <a class="acc" href="#adhesion"><span class="pastille"><svg><use href="#i-connecter"/></svg></span><h3>Devenir adhérente</h3><p>Rejoignez le réseau et profitez de ses avantages.</p><span class="go">Adhérer en ligne →</span></a>
+    <a class="acc" href="#partenaires"><span class="pastille"><svg><use href="#i-hand"/></svg></span><h3>Devenir partenaire</h3><p>Soutenez l'entrepreneuriat féminin avec nous.</p><span class="go">S'associer →</span></a>
+  </div></div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="imp-teaser">
+      <div class="imp-teaser-head">
+        <span class="eyebrow">Notre programme phare</span>
+        <h2>Impulsion 2027 : <em class="gold">5 étapes</em> pour passer de l'idée au financement.</h2>
+        <p>Pendant 52 semaines, chaque participante se forme, fait connaître son activité, développe ses ventes, élargit son réseau et prépare son dossier de financement.</p>
+        <a class="btn btn-brand" href="#impulsion">Voir le programme détaillé <svg><use href="#i-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ol class="imp-mini">
+        <li><b>1</b><div><strong>Formation</strong><span>Sem. 1 à 10</span></div></li>
+        <li><b>2</b><div><strong>Portrait professionnel</strong><span>Sem. 11 à 24</span></div></li>
+        <li><b>3</b><div><strong>Développement commercial</strong><span>Sem. 25 à 36</span></div></li>
+        <li><b>4</b><div><strong>Réseautage et opportunités</strong><span>Sem. 37 à 44</span></div></li>
+        <li><b>5</b><div><strong>Préparation au financement</strong><span>Sem. 45 à 52</span></div></li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="band actus"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Nos activités</span><h2>Toute l'année, la fédération agit sur le terrain.</h2></div>
+    <div class="act-grid">
+      <a class="act" href="#activites"><figure><img src="img/octobre-rose-1.jpg" alt="Deux membres de la fédération en blazer rose lors de la journée Octobre rose" style="object-position:60% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité autour de la santé des femmes.</p></div></a>
+      <a class="act" href="#actualites"><figure><img src="img/mercredi.jpg" alt="Visuel Le Mercredi des Entrepreneures" style="object-position:50% 30%"></figure><div><span class="chip">Chaque mercredi</span><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil par semaine pour faire avancer votre activité.</p></div></a>
+      <a class="act" href="#activites"><figure><img src="img/ministere-1.jpg" alt="Photo de groupe au Ministère de la Femme, de la Famille et de l'Enfant" style="object-position:50% 60%"></figure><div><span class="chip">Institutions</span><h3>Aux côtés des institutions</h3><p>La voix des jeunes entrepreneures auprès des décideurs.</p></div></a>
+    </div>
+    <div style="margin-top:28px"><a class="btn btn-ghost" href="#activites">Toutes nos activités</a></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="teaser">
+      <img src="img/presidente.jpg" alt="Aimonne Diehy, présidente de la FJDE-CI">
+      <div><span class="eyebrow">Le mot de la présidente</span>
+        <blockquote style="margin-top:12px">« La croissance d'une entreprise repose aussi sur la capacité à s'entourer, à se former et à intégrer un réseau qui ouvre des portes. »</blockquote>
+        <cite>Aimonne Diehy, présidente de la FJDE-CI</cite></div>
+      <a class="btn btn-ghost" href="#gouvernance">Lire son message</a>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="cta-band">
+      <div><h2>Un réseau de femmes, <span class="script">bien plus que des contacts&nbsp;!</span></h2>
+        <p>Rejoignez les jeunes dames entrepreneures qui avancent ensemble, ou soutenez-les en devenant partenaire de la fédération.</p></div>
+      <div class="btns"><a class="btn btn-gold" href="#adhesion">Adhérer</a><a class="btn btn-ghost" href="#partenaires">Devenir partenaire</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== QUI SOMMES-NOUS ===================== -->
+<div class="view" data-view="federation" data-title="Qui sommes-nous" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>La fédération</span></nav>
+      <h1>Qui <em>sommes</em>-nous&nbsp;?</h1>
+      <p>Une fédération de jeunes femmes qui entreprennent en Côte d'Ivoire, unies pour se former, s'entraider et grandir ensemble.</p></div>
+    <div class="ph-img"><img src="img/hero-communaute.jpg" alt="" style="object-position:55% 40%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band"><div class="wrap intro-grid">
+    <div><span class="eyebrow">La FJDE-CI</span><h2 style="margin-top:14px">Des femmes compétentes, une économie <em class="gold">meilleure</em>.</h2></div>
+    <div class="prose">
+      <p>La <strong>Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</strong> rassemble les jeunes femmes qui créent ou développent leur entreprise. Elle les motive, les forme et les équipe dans leur parcours entrepreneurial.</p>
+      <p>Elle crée entre elles un double réseau : un <strong>réseau d'affaires</strong>, où l'on partage ses expériences et ses contacts, et un <strong>réseau de clientes</strong>, puisque chaque adhérente est aussi une consommatrice qui peut acheter auprès des autres.</p>
+      <p>Avec son programme <a href="#impulsion"><strong>Impulsion 2027</strong></a>, la fédération va accompagner, former et aider à financer <strong>300 jeunes dames entrepreneures</strong> pendant un an.</p>
+    </div>
+  </div></section>
+
+  <section class="band mission"><div class="wrap">
+    <div><span class="eyebrow">Notre mission</span>
+      <blockquote>Renforcer les compétences des jeunes dames entrepreneures de Côte d'Ivoire, œuvrer pour leur autonomisation, former à l'entrepreneuriat, leur donner les outils nécessaires, créer des opportunités de réseautage et mener des actions concrètes pour une autonomisation économique durable.</blockquote></div>
+    <div class="big300"><b>4</b><strong>axes d'action</strong><span>Former · Connecter · Financer · Propulser</span></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Nos axes d'action</span><h2>Quatre leviers pour faire grandir <em class="gold">chaque</em> entreprise.</h2></div>
+    <div class="axes-grid">
+      <div class="axes">
+        <article class="axe"><span class="pastille"><svg><use href="#i-former"/></svg></span><h3>Former</h3><p><span class="script">pour renforcer les compétences.</span></p></article>
+        <article class="axe"><span class="pastille"><svg><use href="#i-connecter"/></svg></span><h3>Connecter</h3><p><span class="script">pour créer des opportunités.</span></p></article>
+        <article class="axe"><span class="pastille"><svg><use href="#i-financer"/></svg></span><h3>Financer</h3><p><span class="script">pour donner les moyens d'agir.</span></p></article>
+        <article class="axe"><span class="pastille"><svg><use href="#i-propulser"/></svg></span><h3>Propulser</h3><p><span class="script">pour bâtir des entreprises et créer de l'impact.</span></p></article>
+      </div>
+      <figure class="axes-photo"><img src="img/siege-axes.jpg" alt="Au siège de la FJDE-CI, le mur des axes Former, Connecter, Financer, Propulser"><figcaption>Au siège de la fédération, nos axes d'action sont écrits au mur.</figcaption></figure>
+    </div>
+    <div style="margin-top:28px"><a class="btn btn-brand" href="#impulsion">Découvrir Impulsion 2027</a></div>
+  </div></section>
+
+  <section class="band avantages"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Nos engagements</span><h2>Une fédération présente sur le terrain.</h2></div>
+    <div class="engage">
+      <article class="eng"><figure><img src="img/ministere-1.jpg" alt="Photo de groupe au Ministère de la Femme, de la Famille et de l'Enfant" style="object-position:50% 60%"></figure><div><h3>Aux côtés des institutions</h3><p>La fédération porte la voix des jeunes entrepreneures auprès des institutions, dont le Ministère de la Femme, de la Famille et de l'Enfant.</p></div></article>
+      <article class="eng"><figure><img src="img/octobre-rose-1.jpg" alt="Deux membres de la fédération en blazer rose lors d'Octobre rose" style="object-position:60% 30%"></figure><div><h3>Solidaires avec Octobre rose</h3><p>Chaque année, la fédération se mobilise pour la sensibilisation et la santé des femmes.</p></div></article>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== GOUVERNANCE ===================== -->
+<div class="view" data-view="gouvernance" data-title="Gouvernance" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><a href="#federation">La fédération</a><span>/</span><span>Gouvernance</span></nav>
+      <h1>Celles qui <em>portent</em> la fédération.</h1>
+      <p>Une présidente et une équipe engagées pour faire avancer les jeunes dames entrepreneures de Côte d'Ivoire.</p></div>
+    <div class="ph-img"><img src="img/presidente.jpg" alt="" style="object-position:70% 22%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band"><div class="wrap pres-grid">
+    <div class="pres-photo"><div class="arch"><img src="img/presidente.jpg" alt="Aimonne Diehy, présidente de la FJDE-CI, en blazer rose lors d'un événement de la fédération"></div></div>
+    <div>
+      <span class="eyebrow">Le mot de la présidente</span>
+      <p class="pres-quote">Le développement d'une entreprise commence certes par une bonne décision, mais sa croissance repose aussi sur la capacité à s'entourer, à se former et à intégrer un réseau qui ouvre des portes, crée des opportunités et permet de grandir aux côtés d'autres entrepreneurs.</p>
+      <div class="pres-sign"><span class="script">Aimonne Diehy</span><small>Présidente de la FJDE-CI</small></div>
+      <p class="pres-ask"><b>Cette semaine,</b> prenez 30 minutes pour regarder votre activité avec honnêteté. Qu'est-ce qui fonctionne&nbsp;? Qu'est-ce qui ne fonctionne plus&nbsp;? Que devez-vous améliorer ou changer&nbsp;?</p>
+    </div>
+  </div></section>
+
+  <section class="band equipe"><div class="wrap">
+    <div class="equipe-card">
+      <figure><img src="img/equipe.jpg" alt="Trois membres de l'équipe de la FJDE-CI portant l'écharpe violette de la fédération"></figure>
+      <div class="equipe-txt">
+        <span class="eyebrow">Notre équipe</span>
+        <h2>Elles font avancer la fédération au quotidien.</h2>
+        <p style="color:var(--muted)">Sur la photo, de gauche à droite&nbsp;:</p>
+        <ul class="roles">
+          <li><span>À gauche</span>Responsable de la communication</li>
+          <li><span>Au centre</span>Secrétaire exécutive</li>
+          <li><span>À droite</span>Chargée de la mobilisation</li>
+        </ul>
+      </div>
+    </div>
+    <p class="gov-note">La composition complète du bureau exécutif, avec les noms et les fonctions de chacune, sera présentée ici.</p>
+  </div></section>
+</div>
+
+<!-- ===================== IMPULSION 2027 ===================== -->
+<div class="view" data-view="impulsion" data-title="Impulsion 2027" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Programme Impulsion 2027</span></nav>
+      <h1>Impulsion 2027 : un an pour faire <em>grandir</em> leur activité.</h1>
+      <p>300 jeunes dames entrepreneures accompagnées, formées et financées, de janvier à décembre 2027.</p></div>
+    <div class="ph-img"><img src="img/panel.jpg" alt="" style="object-position:45% 30%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band"><div class="wrap">
+    <div class="facts">
+      <div class="fact big"><b>300</b><span>jeunes dames entrepreneures</span></div>
+      <div class="fact"><small>Notre objectif</small><p>Accompagner 300 jeunes dames entrepreneures pendant un an avec un programme complet, pour renforcer leurs compétences, leur visibilité, leurs opportunités d'affaires et leur accès au financement.</p></div>
+      <div class="fact"><small>Durée</small><p><strong>1 an · 52 semaines</strong><br>Janvier à décembre 2027</p></div>
+      <div class="fact"><small>Parcours</small><p><strong>5 étapes</strong><br>Structurées et concrètes, avec des résultats mesurables.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band actus" id="parcours"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Le parcours</span><h2>Cinq étapes sur 52 semaines.</h2><p>Choisissez une étape pour voir son contenu. La longueur de chaque bloc correspond à sa durée.</p></div>
+    <div class="track" role="tablist" aria-label="Étapes du programme">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true" style="--w:10"><small>Étape 1 · Sem. 1–10</small><strong>Formation</strong></button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" style="--w:14"><small>Étape 2 · Sem. 11–24</small><strong>Portrait professionnel</strong></button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" style="--w:12"><small>Étape 3 · Sem. 25–36</small><strong>Développement commercial</strong></button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" style="--w:8"><small>Étape 4 · Sem. 37–44</small><strong>Réseautage</strong></button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1" style="--w:8"><small>Étape 5 · Sem. 45–52</small><strong>Financement</strong></button>
+    </div>
+    <div class="months" aria-hidden="true"><span>Janv. 2027</span><span>Avril</span><span>Juillet</span><span>Octobre</span><span>Déc. 2027</span></div>
+
+    <div class="step-panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div><span class="step-kicker">Étape 1 · Semaines 1 à 10</span><h3>Formation</h3><p>Renforcer les compétences des entrepreneures.</p></div>
+      <ul class="ticks">
+        <li><span><b>Semaine 1 :</b> diagnostic des entreprises et définition des objectifs.</span></li>
+        <li><span><b>Semaine 2 :</b> gestion, calcul des coûts, fixation des prix, trésorerie.</span></li>
+        <li><span><b>Semaine 3 :</b> vente, prospection, négociation et fidélisation.</span></li>
+        <li><span><b>Semaines 4 à 10 :</b> modules de formation spécialisés selon les besoins.</span></li>
+      </ul>
+    </div>
+    <div class="step-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div><span class="step-kicker">Étape 2 · Semaines 11 à 24</span><h3>Portrait professionnel de l'activité</h3><p>Valoriser et faire connaître chaque entreprise.</p></div>
+      <ul class="ticks">
+        <li>Visite sur le lieu d'activité.</li>
+        <li>Tournage et interview.</li>
+        <li>Présentation du problème que l'entreprise résout.</li>
+        <li>Mise en avant des produits ou services.</li>
+        <li>Coordonnées professionnelles : téléphone, WhatsApp, adresse, réseaux sociaux.</li>
+        <li>Diffusion sur les canaux de la FJDE-CI et de ses partenaires.</li>
+      </ul>
+    </div>
+    <div class="step-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div><span class="step-kicker">Étape 3 · Semaines 25 à 36</span><h3>Développement commercial</h3><p>Transformer la visibilité en opportunités.</p></div>
+      <ul class="ticks">
+        <li>Stratégie commerciale.</li>
+        <li>Devis et offres adaptées.</li>
+        <li>Recherche de clients et de partenariats.</li>
+        <li>Présentation des produits et services entre membres.</li>
+        <li>Techniques de fidélisation.</li>
+      </ul>
+    </div>
+    <div class="step-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div><span class="step-kicker">Étape 4 · Semaines 37 à 44</span><h3>Réseautage et opportunités</h3><p>Créer des relations utiles et accéder à des marchés.</p></div>
+      <ul class="ticks">
+        <li>Rencontres avec des entreprises et des partenaires.</li>
+        <li>Mise en relation entre membres.</li>
+        <li>Présentation des offres des participantes.</li>
+        <li>Identification de marchés et de collaborations.</li>
+      </ul>
+    </div>
+    <div class="step-panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div><span class="step-kicker">Étape 5 · Semaines 45 à 52</span><h3>Préparation au financement</h3><p>Constituer le dossier jusqu'à l'obtention.</p></div>
+      <ul class="ticks">
+        <li>Diagnostic du besoin de financement.</li>
+        <li>Préparation du dossier complet : pièces, budget, plan d'activités.</li>
+        <li>Vérification de l'éligibilité et choix du dispositif adapté.</li>
+        <li>Dépôt du dossier et suivi auprès de l'organisme concerné.</li>
+        <li>Accompagnement jusqu'à l'obtention du financement, si la participante remplit les conditions.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Résultats attendus</span><h2>Au bout d'un an, chaque participante repart avec…</h2></div>
+    <ul class="results">
+      <li><span class="pastille"><svg><use href="#i-former"/></svg></span>Des compétences renforcées</li>
+      <li><span class="pastille"><svg><use href="#i-cam"/></svg></span>Une visibilité accrue grâce à un portrait professionnel</li>
+      <li><span class="pastille"><svg><use href="#i-hand"/></svg></span>De nouvelles opportunités d'affaires</li>
+      <li><span class="pastille"><svg><use href="#i-financer"/></svg></span>Un dossier de financement préparé et suivi jusqu'à la décision</li>
+      <li><span class="pastille"><svg><use href="#i-connecter"/></svg></span>Une communauté solide et dynamique</li>
+    </ul>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <div class="cta-band">
+      <div><h2>Participer ou soutenir <span class="script">Impulsion 2027</span></h2>
+        <p>Vous êtes une jeune entrepreneure et le programme vous intéresse, ou vous souhaitez le soutenir en tant que partenaire&nbsp;? Écrivez-nous.</p></div>
+      <div class="btns">
+        <a class="btn btn-gold" href="#contact" data-objet="Programme Impulsion 2027">Je suis intéressée</a>
+        <button type="button" class="btn btn-ghost" data-src="img/impulsion-2027.jpg" data-cap="Affiche du programme Impulsion 2027">Voir l'affiche</button>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== ADHÉSION ===================== -->
+<div class="view" data-view="adhesion" data-title="Devenir adhérente" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Devenir adhérente</span></nav>
+      <h1>Rejoignez le <em>réseau</em>.</h1>
+      <p>Adhérez en ligne en quelques minutes et profitez de tous les avantages de la fédération.</p></div>
+    <div class="ph-img"><img src="img/octobre-rose-2.jpg" alt="" style="object-position:70% 35%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band avantages"><div class="wrap av-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:24px"><span class="eyebrow">Être adhérente</span><h2>Ce que l'adhésion vous apporte.</h2></div>
+      <ul class="av-list">
+        <li><span class="av-ico"><svg><use href="#i-book"/></svg></span><div><h3>Des formations offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle, comprises dans votre adhésion.</p></div></li>
+        <li><span class="av-ico"><svg><use href="#i-tag"/></svg></span><div><h3>Des tarifs privilège chez nos partenaires</h3><p>Jusqu'à −70&nbsp;% sur des services de communication et de digital, réservés aux adhérentes.</p></div></li>
+        <li><span class="av-ico"><svg><use href="#i-grid"/></svg></span><div><h3>Une place dans l'annuaire</h3><p>Votre entreprise visible par les autres adhérentes et par leurs clientes.</p></div></li>
+        <li><span class="av-ico"><svg><use href="#i-cal"/></svg></span><div><h3>Les rendez-vous du réseau</h3><p>Rencontres, panels, expositions de produits et campagnes solidaires.</p></div></li>
+        <li><span class="av-ico"><svg><use href="#i-card"/></svg></span><div><h3>Une carte de membre numérique</h3><p>Avec son QR code, pour faire valoir vos avantages auprès des partenaires.</p></div></li>
+      </ul>
+    </div>
+    <div class="carte-zone">
+      <div class="carte" role="img" aria-label="Exemple de carte de membre numérique FJDE-CI avec QR code">
+        <div class="frise" aria-hidden="true"></div>
+        <div class="carte-in">
+          <div class="carte-logo"><img src="img/symbole-blanc.png" alt=""><div><b>FJDE-CI</b><small>Carte de membre</small></div></div>
+          <div class="carte-kind">Adhérente</div>
+          <div class="carte-name"><span class="script">Votre nom ici</span><small>N° FJDE-2026-0001 · Valide jusqu'au 31/12/2026</small></div>
+          <div class="carte-qr"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"></svg></div>
+        </div>
+      </div>
+      <p class="carte-note">Exemple de carte. Elle est générée automatiquement dès que l'adhésion est validée, et le QR code permet aux partenaires de vérifier qu'elle est en cours de validité.</p>
+    </div>
+  </div></section>
+
+  <section class="band adherer"><div class="wrap adh-grid">
+    <div>
+      <span class="eyebrow">Adhésion en ligne</span>
+      <h2>Rejoignez la fédération en quelques minutes.</h2>
+      <p class="intro">Remplissez votre demande, réglez votre cotisation par Mobile Money ou par carte, et recevez votre carte de membre numérique.</p>
+      <ol class="steps">
+        <li><b>1</b><div><h3>Votre demande</h3><p>Vos coordonnées et votre activité, en trois étapes.</p></div></li>
+        <li><b>2</b><div><h3>Votre cotisation</h3><p>Paiement sécurisé, reçu envoyé automatiquement.</p></div></li>
+        <li><b>3</b><div><h3>Votre carte de membre</h3><p>Disponible dans votre espace adhérente dès la validation par le bureau.</p></div></li>
+      </ol>
+      <div class="pay" aria-label="Moyens de paiement prévus"><span>Orange Money</span><span>MTN MoMo</span><span>Moov Money</span><span>Wave</span><span>Carte bancaire</span></div>
+    </div>
+    <div class="form-card">
+      <form id="adh-form" novalidate>
+        <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <fieldset data-step="1">
+          <div class="step-title"><h3>Vos coordonnées</h3><small>Étape 1 sur 3</small></div>
+          <div class="field"><label for="a-nom">Nom et prénoms</label><input id="a-nom" name="nom" required autocomplete="name"></div>
+          <div class="row2">
+            <div class="field"><label for="a-tel">Téléphone WhatsApp</label><input id="a-tel" name="tel" type="tel" required placeholder="07 00 00 00 00" autocomplete="tel"></div>
+            <div class="field"><label for="a-mail">E-mail</label><input id="a-mail" name="mail" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="a-ville">Ville et commune</label><input id="a-ville" name="ville" required placeholder="Abidjan, Cocody"></div>
+        </fieldset>
+        <fieldset data-step="2" hidden>
+          <div class="step-title"><h3>Votre activité</h3><small>Étape 2 sur 3</small></div>
+          <div class="field"><label for="a-ent">Nom de votre entreprise ou projet</label><input id="a-ent" name="entreprise" required></div>
+          <div class="row2">
+            <div class="field"><label for="a-sect">Secteur</label>
+              <select id="a-sect" name="secteur" required><option value="">Choisir…</option><option>Agroalimentaire</option><option>Mode et textile</option><option>Beauté et bien-être</option><option>Cosmétique naturelle</option><option>Restauration</option><option>Commerce</option><option>Services</option><option>Autre</option></select></div>
+            <div class="field"><label for="a-stade">Où en êtes-vous&nbsp;?</label>
+              <select id="a-stade" name="stade" required><option value="">Choisir…</option><option>J'ai un projet</option><option>Entreprise de moins de 2 ans</option><option>Entreprise de plus de 2 ans</option></select></div>
+          </div>
+          <div class="field"><label for="a-desc">Présentez votre activité en quelques mots</label><textarea id="a-desc" name="description" placeholder="Ce que vous vendez, à qui, et ce que vous attendez de la fédération."></textarea></div>
+        </fieldset>
+        <fieldset data-step="3" hidden>
+          <div class="step-title"><h3>Vérification</h3><small>Étape 3 sur 3</small></div>
+          <dl class="recap" id="recap"></dl>
+          <div class="cotis"><span>Cotisation annuelle</span><b>Montant communiqué par la fédération</b></div>
+          <label class="check" for="a-ok"><input id="a-ok" type="checkbox" required><span>J'accepte que la FJDE-CI utilise ces informations pour traiter mon adhésion, conformément à la loi ivoirienne n°&nbsp;2013-450 sur la protection des données personnelles. Je choisirai ce qui sera visible dans l'annuaire.</span></label>
+        </fieldset>
+        <div class="done" id="adh-done" hidden>
+          <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 style="font-size:1.6rem">Merci, votre demande est prête.</h3>
+          <p>Dans la version en ligne, vous serez redirigée vers le paiement de la cotisation, puis vous recevrez un message de bienvenue sur WhatsApp et par e-mail.</p>
+        </div>
+        <div class="form-nav" id="adh-nav">
+          <button type="button" class="btn btn-ghost" id="prev" hidden>Retour</button>
+          <button type="button" class="btn btn-brand" id="next" style="margin-left:auto">Continuer</button>
+          <button type="submit" class="btn btn-gold" id="submit" hidden style="margin-left:auto">Envoyer ma demande</button>
+        </div>
+      </form>
+      <p class="demo-note">Version de démonstration : aucune donnée n'est envoyée pour le moment.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== ANNUAIRE ===================== -->
+<div class="view" data-view="annuaire" data-title="Annuaire des entrepreneures" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Annuaire</span></nav>
+      <h1>L'annuaire des <em>entrepreneures</em>.</h1>
+      <p>Trouvez une adhérente par secteur ou par ville, et contactez-la directement.</p></div>
+    <div class="ph-img"><img src="img/exposition-thes.jpg" alt="" style="object-position:50% 40%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+  <section class="band"><div class="wrap">
+    <div class="filters">
+      <div class="field"><label for="q">Rechercher</label><input id="q" type="search" placeholder="Couture, traiteur, karité…" autocomplete="off"></div>
+      <div class="field"><label for="f-secteur">Secteur</label><select id="f-secteur"><option value="">Tous les secteurs</option></select></div>
+      <div class="field"><label for="f-ville">Ville</label><select id="f-ville"><option value="">Toutes les villes</option></select></div>
+    </div>
+    <div class="dir-grid" id="dir-grid" aria-live="polite"></div>
+    <div class="dir-bar">
+      <p>Les fiches ci-dessus sont des exemples de présentation. Les vraies fiches des adhérentes les remplaceront.</p>
+      <a class="btn btn-brand" href="#adhesion">Inscrire mon entreprise</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== NOS ACTIVITÉS ===================== -->
+<div class="view" data-view="activites" data-title="Nos activités" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Nos activités</span></nav>
+      <h1>Nos <em>activités</em>.</h1>
+      <p>Programmes, formations, rencontres et campagnes solidaires : ce que la fédération fait toute l'année, et les images de ses moments forts.</p></div>
+    <div class="ph-img"><img src="img/octobre-rose-1.jpg" alt="" style="object-position:60% 30%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band"><div class="wrap">
+    <div class="act-grid">
+      <a class="act" href="#impulsion"><figure><img src="img/panel.jpg" alt="Une participante prend la parole lors d'une rencontre de formation" style="object-position:45% 30%"></figure><div><span class="chip">Janvier à décembre 2027</span><h3>Programme Impulsion 2027</h3><p>300 jeunes dames entrepreneures accompagnées pendant un an, en 5 étapes.</p></div></a>
+      <a class="act" href="#adhesion"><figure><img src="img/invisible.jpg" alt="Visuel Ne restez pas invisible" style="object-position:50% 25%"></figure><div><span class="chip">Pour les adhérentes</span><h3>Formations digitales offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle.</p></div></a>
+      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/octobre-rose-2.jpg" alt="Une adhérente tient le cadre photo de la FJDE-CI lors de la journée Octobre rose" style="object-position:70% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div></a>
+      <a class="act" href="#actualites"><figure><img src="img/mercredi.jpg" alt="Visuel Le Mercredi des Entrepreneures" style="object-position:50% 30%"></figure><div><span class="chip">Chaque mercredi</span><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil, une inspiration, une question pour avancer dans la semaine.</p></div></a>
+      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/exposition-thes.jpg" alt="Une adhérente présente ses thés à la lavande et au safran" style="object-position:50% 40%"></figure><div><span class="chip">Réseau</span><h3>Rencontres et expositions</h3><p>Panels, échanges et présentation des produits des adhérentes.</p></div></a>
+      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/ministere-1.jpg" alt="Photo de groupe au Ministère de la Femme, de la Famille et de l'Enfant" style="object-position:50% 60%"></figure><div><span class="chip">Institutions</span><h3>Aux côtés des institutions</h3><p>Rencontres, dont celle du Ministère de la Femme, de la Famille et de l'Enfant.</p></div></a>
+    </div>
+  </div></section>
+
+  <section class="band actus"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Agenda</span><h2>Prochains rendez-vous.</h2></div>
+    <div class="agenda-list">
+      <article class="ev"><div class="ev-when">Janvier 2027<small>Lancement</small></div><div><h3>Programme Impulsion 2027</h3><p>Début de l'étape 1, la formation, pour les 300 participantes.</p></div><a class="btn btn-brand" href="#impulsion">Voir le programme</a></article>
+      <article class="ev"><div class="ev-when">Chaque mercredi<small>Sur nos réseaux</small></div><div><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil chaque semaine pour faire avancer votre activité.</p></div><a class="btn btn-ghost" href="#actualites">Lire les conseils</a></article>
+      <article class="ev rose"><div class="ev-when">Chaque octobre<small>Campagne solidaire</small></div><div><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div><a class="btn btn-ghost" href="#galerie" data-scroll="galerie">Voir les photos</a></article>
+    </div>
+  </div></section>
+
+  <section class="band" id="galerie"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Galerie</span><h2>La fédération en images.</h2></div>
+    <div class="gal">
+      <button data-src="img/octobre-rose-1.jpg" data-cap="La journée Octobre rose"><img src="img/octobre-rose-1.jpg" alt="Deux membres en blazer rose lors de la journée Octobre rose"><span>Octobre rose</span></button>
+      <button data-src="img/ministere-1.jpg" data-cap="Rencontre au Ministère de la Femme, de la Famille et de l'Enfant"><img src="img/ministere-1.jpg" alt="Photo de groupe au Ministère de la Femme, de la Famille et de l'Enfant"><span>Au Ministère de la Femme, de la Famille et de l'Enfant</span></button>
+      <button data-src="img/exposition-thes.jpg" data-cap="Exposition de produits d'adhérentes"><img src="img/exposition-thes.jpg" alt="Une adhérente présente ses thés à la lavande et au safran"><span>Produits d'adhérentes</span></button>
+      <button data-src="img/octobre-rose-2.jpg" data-cap="Octobre rose : une communauté à taille humaine"><img src="img/octobre-rose-2.jpg" alt="Une adhérente tient le cadre photo de la FJDE-CI à côté du kakemono Notre mission"><span>Octobre rose</span></button>
+      <button data-src="img/ministere-2.jpg" data-cap="Délégation de la FJDE-CI au Ministère"><img src="img/ministere-2.jpg" alt="Délégation de la FJDE-CI posant devant la bannière du ministère"><span>Délégation de la fédération</span></button>
+      <button data-src="img/panel.jpg" data-cap="Échanges entre adhérentes lors d'un panel"><img src="img/panel.jpg" alt="Une adhérente pose une question au micro pendant un panel"><span>Panel d'adhérentes</span></button>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== ACTUALITÉS ===================== -->
+<div class="view" data-view="actualites" data-title="Actualités" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Actualités</span></nav>
+      <h1>Conseils et <em>inspiration</em>.</h1>
+      <p>Le mot de la présidente et Le Mercredi des Entrepreneures : chaque semaine, de quoi faire avancer votre activité.</p></div>
+    <div class="ph-img"><img src="img/mercredi.jpg" alt="" style="object-position:60% 30%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+  <section class="band"><div class="wrap">
+    <div class="actu-grid" id="all-actus"></div>
+  </div></section>
+</div>
+
+<!-- ===================== PARTENAIRES ===================== -->
+<div class="view" data-view="partenaires" data-title="Partenaires" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><a href="#federation">La fédération</a><span>/</span><span>Partenaires</span></nav>
+      <h1>Agissons <em>ensemble</em>.</h1>
+      <p>Entreprises, institutions et organisations : soutenez les jeunes dames entrepreneures de Côte d'Ivoire.</p></div>
+    <div class="ph-img"><img src="img/ministere-2.jpg" alt="" style="object-position:50% 45%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+  <section class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Devenir partenaire</span><h2>Trois façons de s'associer à la fédération.</h2><p>Votre soutien peut toucher directement les 300 jeunes dames entrepreneures du programme Impulsion 2027.</p></div>
+    <div class="part-grid">
+      <article class="part"><h3>Soutenir un événement</h3><p>Rencontres, panels, campagnes solidaires : associez votre nom à des moments forts du réseau.</p></article>
+      <article class="part"><h3>Offrir un avantage aux adhérentes</h3><p>Proposez une remise réservée aux membres. Votre offre apparaît dans leur espace et sur leur carte.</p></article>
+      <article class="part"><h3>Partager votre expertise</h3><p>Animez une formation ou un atelier dans le cadre du programme de la fédération.</p></article>
+    </div>
+    <div class="part-cta"><p>Seules nous allons plus vite, <em class="gold">ensemble</em> nous allons plus loin.</p><a class="btn btn-brand" href="#contact">Proposer un partenariat</a></div>
+  </div></section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="view" data-view="contact" data-title="Contact" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Contact</span></nav>
+      <h1>Écrivez à la <em>fédération</em>.</h1>
+      <p>Une question sur l'adhésion, un projet de partenariat ou une demande presse : nous vous répondons.</p></div>
+    <div class="ph-img"><img src="img/siege-axes.jpg" alt="" style="object-position:60% 25%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+  <section class="band"><div class="wrap ct-grid">
+    <div>
+      <span class="eyebrow">Nos coordonnées</span>
+      <ul class="coords">
+        <li><span class="av-ico"><svg><use href="#i-pin"/></svg></span><div><small>Siège</small><span>Abidjan, Côte d'Ivoire</span> <span class="todo">· adresse à préciser</span></div></li>
+        <li><span class="av-ico"><svg><use href="#i-phone"/></svg></span><div><small>Téléphone et WhatsApp</small><span class="todo">Numéro à préciser</span></div></li>
+        <li><span class="av-ico"><svg><use href="#i-mail"/></svg></span><div><small>E-mail</small><span class="todo">Adresse officielle à préciser</span></div></li>
+      </ul>
+    </div>
+    <form class="ct-form" id="ct-form">
+      <div class="row2">
+        <div class="field"><label for="c-nom">Nom</label><input id="c-nom" required autocomplete="name"></div>
+        <div class="field"><label for="c-mail">E-mail ou téléphone</label><input id="c-mail" required></div>
+      </div>
+      <div class="field"><label for="c-obj">Objet</label><select id="c-obj"><option>Je souhaite adhérer</option><option>Programme Impulsion 2027</option><option>Je souhaite devenir partenaire</option><option>Presse et médias</option><option>Autre demande</option></select></div>
+      <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
+      <button class="btn btn-brand" type="submit">Envoyer le message</button>
+      <p class="msg-ok" id="ct-ok" hidden>Votre message est prêt. Dans la version en ligne, il sera transmis à la fédération et vous recevrez un accusé de réception.</p>
+    </form>
+  </div></section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><img class="foot-logo" src="img/logo-blanc.png" alt="Logo FJDE-CI"><span class="script">Ensemble, plus loin&nbsp;!</span></div>
+      <div><h4>La fédération</h4><ul><li><a href="#federation">Qui sommes-nous</a></li><li><a href="#gouvernance">Gouvernance</a></li><li><a href="#impulsion">Impulsion 2027</a></li><li><a href="#partenaires">Partenaires</a></li></ul></div>
+      <div><h4>Le réseau</h4><ul><li><a href="#adhesion">Devenir adhérente</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#activites">Nos activités</a></li><li><a href="#actualites">Actualités</a></li></ul></div>
+      <div><h4>Informations</h4><ul><li><a href="#contact">Contact</a></li><li><a href="#contact">Mentions légales</a></li><li><a href="#contact">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 FJDE-CI · Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</span><span>Des femmes compétentes, une économie meilleure&nbsp;!</span></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <img id="lb-img" src="" alt="">
+  <div class="lb-bar"><p id="lb-cap"></p><button type="button" id="lb-close">Fermer</button></div>
+</dialog>
+
+<script>
+(function(){
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  /* ---------- Pages ---------- */
+  var views={}; document.querySelectorAll('.view').forEach(function(v){views[v.dataset.view]=v;});
+  var navLinks=document.querySelectorAll('.nav a[data-page]'), subBtn=document.querySelector('.sub-btn');
+  var mb=document.getElementById('menu-btn'), nav=document.getElementById('nav'), subWrap=document.getElementById('sub-fed');
+  function closeMenu(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';subWrap.classList.remove('open');subBtn.setAttribute('aria-expanded','false');}
+  function route(){
+    var h=(location.hash||'').slice(1); var target=null;
+    var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
+    if(h==='galerie'||h==='parcours'){target=h;h=(h==='galerie'?'activites':'impulsion');}
+    if(!views[h])h='accueil';
+    Object.keys(views).forEach(function(k){views[k].hidden=k!==h;});
+    navLinks.forEach(function(a){if(a.dataset.page===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subBtn.classList.toggle('current',subBtn.dataset.group.split(' ').indexOf(h)>-1);
+    document.title=(h==='accueil'?'FJDE-CI':views[h].dataset.title+' · FJDE-CI');
+    closeMenu();
+    if(target){var t=document.getElementById(target);if(t)t.scrollIntoView();}else{window.scrollTo(0,0);}
+  }
+  window.addEventListener('hashchange',route);
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Fermer':'Menu';});
+  subBtn.addEventListener('click',function(){var o=subWrap.classList.toggle('open');subBtn.setAttribute('aria-expanded',o);});
+  document.addEventListener('click',function(e){if(!subWrap.contains(e.target)){subWrap.classList.remove('open');subBtn.setAttribute('aria-expanded','false');}});
+  document.querySelectorAll('[data-scroll]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.dataset.scroll);if(t&&t.offsetParent!==null){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+  document.querySelectorAll('[data-objet]').forEach(function(a){a.addEventListener('click',function(){var o=document.getElementById('c-obj');if(o)o.value=a.dataset.objet;});});
+
+  /* ---------- Étapes Impulsion 2027 ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.track [role=tab]'));
+  function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t);});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight'||k==='ArrowDown')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft'||k==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();pick(n,true);}});});
+
+  /* ---------- Diaporama ---------- */
+  var slides=document.querySelectorAll('.slide'), dots=document.querySelectorAll('#dots button'), si=0, timer=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){si=(i+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k===si);s.setAttribute('aria-hidden',k!==si);});dots.forEach(function(d,k){d.setAttribute('aria-current',k===si?'true':'false');});}
+  function play(){if(reduce)return;stop();timer=setInterval(function(){if(!views.accueil.hidden)go(si+1);},6500);}
+  function stop(){if(timer)clearInterval(timer);timer=null;}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);play();});});
+  document.getElementById('s-prev').addEventListener('click',function(){go(si-1);play();});
+  document.getElementById('s-next').addEventListener('click',function(){go(si+1);play();});
+  var sl=document.querySelector('.slider'); sl.addEventListener('mouseenter',stop); sl.addEventListener('mouseleave',play); sl.addEventListener('focusin',stop);
+  go(0); play();
+
+  /* ---------- Actualités ---------- */
+  var A=[
+    {img:'img/mot-presidente.jpg',tag:'Le mot de la présidente',t:'Prenez 30 minutes pour regarder votre activité avec honnêteté'},
+    {img:'img/mercredi.jpg',tag:'Le Mercredi des Entrepreneures',t:'Nouvelle semaine, nouvelles possibilités !'},
+    {img:'img/reseau.jpg',tag:'Réseau',t:'Un réseau de femmes, bien plus que des contacts !'},
+    {img:'img/invisible.jpg',tag:'Le Mercredi des Entrepreneures',t:'Ne restez pas invisible !'}
+  ];
+  function card(x){return '<button class="actu" data-src="'+x.img+'" data-cap="'+esc(x.t)+'"><span class="actu-img"><img src="'+x.img+'" alt=""></span><span class="actu-txt"><span class="chip">'+esc(x.tag)+'</span><h3>'+esc(x.t)+'</h3></span></button>';}
+  document.getElementById('all-actus').innerHTML=A.map(card).join('');
+  var ha=document.getElementById('home-actus'); if(ha)ha.innerHTML=A.slice(0,4).map(card).join('');
+
+  /* ---------- QR d'exemple ---------- */
+  var n=25, seed=2026119, cells='';
+  function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
+  function finder(x,y){return '<path d="M'+x+' '+y+'h7v7h-7z M'+(x+1)+' '+(y+1)+'v5h5v-5z" fill-rule="evenodd"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>';}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){var inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!inF&&rnd()>.52)cells+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';}
+  document.getElementById('qr').innerHTML='<g fill="currentColor">'+finder(0,0)+finder(n-7,0)+finder(0,n-7)+cells+'</g>';
+
+  /* ---------- Annuaire (fiches d'exemple) ---------- */
+  var D=[
+    {n:"Thés et infusions artisanales",s:"Agroalimentaire",v:"Abidjan",c:"Cocody",d:"Thés à la lavande, au safran et infusions locales, livrés à Abidjan."},
+    {n:"Atelier de couture",s:"Mode et textile",v:"Abidjan",c:"Yopougon",d:"Tenues en pagne sur mesure, retouches et créations de cérémonie."},
+    {n:"Savonnerie au karité",s:"Cosmétique naturelle",v:"Korhogo",c:"",d:"Savons, baumes et huiles au beurre de karité produit localement."},
+    {n:"Traiteur événementiel",s:"Restauration",v:"Abidjan",c:"Marcory",d:"Buffets, cocktails et plateaux repas pour entreprises et familles."},
+    {n:"Institut de beauté",s:"Beauté et bien-être",v:"Bouaké",c:"",d:"Soins du visage, onglerie et maquillage pour vos événements."},
+    {n:"Boutique de produits vivriers",s:"Commerce",v:"San-Pédro",c:"",d:"Attiéké, épices et produits locaux, vente au détail et en gros."}
+  ];
+  var grid=document.getElementById('dir-grid'), q=document.getElementById('q'), fs=document.getElementById('f-secteur'), fv=document.getElementById('f-ville');
+  function uniq(k){return D.map(function(x){return x[k];}).filter(function(v,i,a){return a.indexOf(v)===i;}).sort();}
+  uniq('s').forEach(function(s){fs.add(new Option(s,s));}); uniq('v').forEach(function(v){fv.add(new Option(v,v));});
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function render(){
+    var t=norm(q.value.trim()), s=fs.value, v=fv.value;
+    var r=D.filter(function(x){return(!s||x.s===s)&&(!v||x.v===v)&&(!t||norm(x.n+' '+x.d+' '+x.s).indexOf(t)>-1);});
+    grid.innerHTML=r.length?r.map(function(x){
+      var ini=x.n.split(' ').filter(function(w){return w.length>3;}).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();
+      return '<article class="dir-card"><div class="dir-top"><span class="dir-mono" aria-hidden="true">'+ini+'</span><div><h3>'+esc(x.n)+'</h3><div class="dir-meta">'+esc(x.v)+(x.c?', '+esc(x.c):'')+'</div></div></div><span class="chip">'+esc(x.s)+'</span><p>'+esc(x.d)+'</p><div class="dir-foot"><span class="chip ex">Fiche d’exemple</span><a href="#contact">Contacter →</a></div></article>';
+    }).join(''):'<p class="dir-empty">Aucune entrepreneure ne correspond à cette recherche pour le moment.</p>';
+  }
+  [q,fs,fv].forEach(function(el){el.addEventListener('input',render);}); render();
+
+  /* ---------- Visionneuse ---------- */
+  var lb=document.getElementById('lightbox'), li=document.getElementById('lb-img'), lc=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-src]'); if(!b)return;
+    li.src=b.dataset.src; li.alt=b.dataset.cap; lc.textContent=b.dataset.cap;
+    if(typeof lb.showModal==='function')lb.showModal(); else lb.setAttribute('open','');
+  });
+  function closeLb(){if(lb.open){if(typeof lb.close==='function')lb.close();else lb.removeAttribute('open');}}
+  document.getElementById('lb-close').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+
+  /* ---------- Adhésion par étapes ---------- */
+  var form=document.getElementById('adh-form'), steps=form.querySelectorAll('fieldset'), bars=form.querySelectorAll('.progress i');
+  var prev=document.getElementById('prev'), next=document.getElementById('next'), sub=document.getElementById('submit'), cur=0;
+  function valid(f){var els=f.querySelectorAll('input,select,textarea');for(var i=0;i<els.length;i++){if(!els[i].checkValidity()){els[i].reportValidity();return false;}}return true;}
+  function show(i){
+    cur=i; steps.forEach(function(s,k){s.hidden=k!==i;}); bars.forEach(function(b,k){b.classList.toggle('on',k<=i);});
+    prev.hidden=i===0; next.hidden=i===steps.length-1; sub.hidden=i!==steps.length-1;
+    if(i===2){var f=form.elements, rows=[['Nom',f.nom.value],['Téléphone',f.tel.value],['E-mail',f.mail.value],['Ville',f.ville.value],['Entreprise',f.entreprise.value],['Secteur',f.secteur.value],['Stade',f.stade.value]];
+      document.getElementById('recap').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1]||'—')+'</dd></div>';}).join('');}
+  }
+  next.addEventListener('click',function(){if(valid(steps[cur]))show(cur+1);});
+  prev.addEventListener('click',function(){show(cur-1);});
+  form.addEventListener('submit',function(e){e.preventDefault();if(!valid(steps[cur]))return;steps.forEach(function(s){s.hidden=true;});form.querySelector('.progress').hidden=true;document.getElementById('adh-nav').hidden=true;document.getElementById('adh-done').hidden=false;});
+
+  /* ---------- Contact ---------- */
+  document.getElementById('ct-form').addEventListener('submit',function(e){e.preventDefault();if(!this.checkValidity()){this.reportValidity();return;}document.getElementById('ct-ok').hidden=false;});
+
+  route();
+})();
+</script>
+
+</html>
