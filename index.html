@@ -631,6 +631,27 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .strip button:hover img{transform:scale(1.04)}
 @media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Carrousel façon publication Instagram */
+.carousel{min-width:0}
+.c-frame{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--brand-deep);box-shadow:var(--shadow)}
+.c-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.c-track::-webkit-scrollbar{display:none}
+.c-track:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.c-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;aspect-ratio:1/1;position:relative}
+.c-slide button{position:absolute;inset:0;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.c-bg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(22px) brightness(.62) saturate(1.15)}
+.c-img{position:relative;width:100%;height:100%;object-fit:contain}
+.c-count{position:absolute;top:14px;right:14px;z-index:2;background:rgba(20,6,28,.62);color:#FFFFFF;font:700 .8rem var(--f-body);padding:5px 11px;border-radius:999px;font-variant-numeric:tabular-nums;pointer-events:none}
+.c-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2A0640;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);transition:opacity .2s}
+.c-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-prev{left:12px}.c-next{right:12px}
+.c-nav[disabled]{opacity:0;pointer-events:none}
+.c-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.c-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.c-dots i.on{background:var(--brand-ink);transform:scale(1.25)}
+@media (hover:none){.c-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.c-track{scroll-behavior:auto}}
 </style>
 
 <!-- Pictogrammes -->
@@ -1116,11 +1137,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <div class="evt-goal"><p><strong>L'objectif&nbsp;:</strong> permettre à chaque femme de prendre du recul, de renforcer ses capacités, de s'inspirer des expériences des autres et de repartir avec de nouvelles perspectives pour faire grandir son activité et affirmer son leadership.</p></div>
       <a class="btn btn-brand" href="#contact" data-objet="Autre demande">Être informée de la prochaine édition</a>
     </div>
-    <div class="mosaic">
-      <button type="button" class="m-tall" data-src="img/leaders-duo.jpg" data-cap="La Rencontre des Leaders"><img src="img/leaders-duo.jpg" alt="Deux participantes posent devant la scène de la Rencontre des Leaders" style="object-position:50% 55%"></button>
-      <button type="button" data-src="img/leaders-allee.jpg" data-cap="La Rencontre des Leaders : la salle pendant les échanges"><img src="img/leaders-allee.jpg" alt="La salle de la Rencontre des Leaders, tables rondes et scène au fond" style="object-position:50% 38%"></button>
-      <button type="button" data-src="img/leaders-salle.jpg" data-cap="Les participantes de la Rencontre des Leaders"><img src="img/leaders-salle.jpg" alt="Participantes assises aux tables pendant la rencontre" style="object-position:40% 62%"></button>
-    </div>
+    <div class="carousel" aria-roledescription="carrousel" aria-label="Photos de la Rencontre des Leaders"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 4"><button type="button" data-src="img/leaders-duo.jpg" data-cap="La Rencontre des Leaders"><img class="c-bg" src="img/leaders-duo.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/leaders-duo.jpg" alt="Deux participantes posent devant la scène de la Rencontre des Leaders"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 4"><button type="button" data-src="img/leaders-allee.jpg" data-cap="La Rencontre des Leaders : la salle pendant les échanges"><img class="c-bg" src="img/leaders-allee.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/leaders-allee.jpg" alt="La salle de la Rencontre des Leaders, tables rondes et scène au fond" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 4"><button type="button" data-src="img/leaders-salle.jpg" data-cap="Les participantes de la Rencontre des Leaders"><img class="c-bg" src="img/leaders-salle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/leaders-salle.jpg" alt="Participantes assises aux tables pendant la rencontre" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="4 sur 4"><button type="button" data-src="img/leaders-participante.jpg" data-cap="Une participante attentive pendant la Rencontre des Leaders"><img class="c-bg" src="img/leaders-participante.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/leaders-participante.jpg" alt="Une participante en violet écoute les échanges" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
   </div></section>
 
   <section class="band instit" id="institutions"><div class="wrap evt-feature rev">
@@ -1130,12 +1147,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <p class="evt-lead">La Fédération, représentée par sa Présidente fondatrice, Madame Claudia Aimonne Diehy, prend part à plusieurs cérémonies officielles et rencontres institutionnelles, notamment aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire et des autorités politiques ivoiriennes.</p>
       <p>Ces participations témoignent de l'engagement de la FJDE-CI, de son rayonnement institutionnel et de sa volonté de renforcer les relations avec les partenaires diplomatiques et les institutions nationales.</p>
     </div>
-    <div class="mosaic4">
-      <button type="button" class="m-wide" data-src="img/instit-ambassade.jpg" data-cap="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire"><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:50% 30%"></button>
-      <button type="button" data-src="img/instit-ceremonie.jpg" data-cap="Cérémonie officielle"><img src="img/instit-ceremonie.jpg" alt="Photo lors d'une cérémonie officielle en soirée" style="object-position:50% 40%"></button>
-      <button type="button" data-src="img/instit-rencontre-1.jpg" data-cap="Rencontre institutionnelle"><img src="img/instit-rencontre-1.jpg" alt="Photo lors d'une rencontre institutionnelle" style="object-position:50% 30%"></button>
-      <button type="button" data-src="img/instit-rencontre-2.jpg" data-cap="Rencontre institutionnelle"><img src="img/instit-rencontre-2.jpg" alt="Photo lors d'une rencontre institutionnelle" style="object-position:50% 25%"></button>
-    </div>
+    <div class="carousel" aria-roledescription="carrousel" aria-label="Photos des cérémonies officielles et rencontres institutionnelles"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 4"><button type="button" data-src="img/instit-ambassade.jpg" data-cap="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire"><img class="c-bg" src="img/instit-ambassade.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 4"><button type="button" data-src="img/instit-ceremonie.jpg" data-cap="Cérémonie officielle"><img class="c-bg" src="img/instit-ceremonie.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/instit-ceremonie.jpg" alt="Photo lors d'une cérémonie officielle en soirée" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 4"><button type="button" data-src="img/instit-rencontre-1.jpg" data-cap="Rencontre institutionnelle"><img class="c-bg" src="img/instit-rencontre-1.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/instit-rencontre-1.jpg" alt="Photo lors d'une rencontre institutionnelle" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="4 sur 4"><button type="button" data-src="img/instit-rencontre-2.jpg" data-cap="Rencontre institutionnelle"><img class="c-bg" src="img/instit-rencontre-2.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/instit-rencontre-2.jpg" alt="Photo lors d'une rencontre institutionnelle" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
   </div></section>
 
   <section class="band abobo" id="abobo"><div class="wrap evt-feature">
@@ -1146,11 +1158,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <p>Une journée particulièrement intense, riche en apprentissages, en échanges et en partage d'expériences.</p>
       <div class="evt-goal"><p>Cette initiative avait pour objectif de renforcer les compétences digitales des participantes et de leur permettre de mieux exploiter les opportunités du numérique pour développer et moderniser leurs activités.</p></div>
     </div>
-    <div class="mosaic4 two">
-      <button type="button" class="m-wide" data-src="img/abobo-energie.jpg" data-cap="Formation au numérique à Abobo, août 2024"><img src="img/abobo-energie.jpg" alt="Participantes en t-shirt FJDE-CI, bras levés, pendant la formation à Abobo" style="object-position:50% 40%"></button>
-      <button type="button" data-src="img/abobo-salle.jpg" data-cap="Les participantes de la formation au numérique à Abobo"><img src="img/abobo-salle.jpg" alt="La salle de formation remplie de participantes à Abobo" style="object-position:50% 55%"></button>
-      <button type="button" data-src="img/abobo-participantes.jpg" data-cap="Participantes attentives pendant la formation"><img src="img/abobo-participantes.jpg" alt="Participantes attentives, assises aux tables de la formation" style="object-position:50% 55%"></button>
-    </div>
+    <div class="carousel" aria-roledescription="carrousel" aria-label="Photos de la formation au numérique à Abobo"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 3"><button type="button" data-src="img/abobo-energie.jpg" data-cap="Formation au numérique à Abobo, août 2024"><img class="c-bg" src="img/abobo-energie.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/abobo-energie.jpg" alt="Participantes en t-shirt FJDE-CI, bras levés, pendant la formation à Abobo"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 3"><button type="button" data-src="img/abobo-salle.jpg" data-cap="Les participantes de la formation au numérique à Abobo"><img class="c-bg" src="img/abobo-salle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/abobo-salle.jpg" alt="La salle de formation remplie de participantes à Abobo" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 3"><button type="button" data-src="img/abobo-participantes.jpg" data-cap="Participantes attentives pendant la formation"><img class="c-bg" src="img/abobo-participantes.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/abobo-participantes.jpg" alt="Participantes attentives, assises aux tables de la formation" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
   </div></section>
 
   <section class="band equi" id="equilibre"><div class="wrap">
@@ -1161,19 +1169,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <p class="evt-lead">À l'issue de chaque programme de formation de notre caravane ÉQUILIBRE, déployée dans les différentes communes, la FJDE-CI organise une journée spéciale de clôture.</p>
         <div class="evt-goal"><p>Cette journée est marquée par une exposition des produits et services des participantes. Elle constitue un cadre privilégié de valorisation des compétences acquises, de visibilité pour les femmes entrepreneures et de mise en relation entre les participantes, les partenaires et les acteurs économiques.</p></div>
       </div>
-      <div class="mosaic4 sq">
-        <button type="button" class="m-wide" data-src="img/equi-expo-stand.jpg" data-cap="Journée de clôture : exposition des produits des participantes"><img src="img/equi-expo-stand.jpg" alt="Trois participantes présentent leurs boissons sur leur stand d'exposition" style="object-position:50% 30%"></button>
-        <button type="button" data-src="img/equi-expo-thes.jpg" data-cap="Exposition : thés à la lavande et au safran"><img src="img/equi-expo-thes.jpg" alt="Une participante présente ses thés à la lavande et au safran" style="object-position:45% 50%"></button>
-        <button type="button" data-src="img/equi-expo-legumes.jpg" data-cap="Exposition : produits vivriers"><img src="img/equi-expo-legumes.jpg" alt="Une participante dispose ses légumes frais sur son stand" style="object-position:55% 50%"></button>
-        <button type="button" data-src="img/equi-expo-mode.jpg" data-cap="Exposition : mode et couture"><img src="img/equi-expo-mode.jpg" alt="Une participante présente ses robes sur un portant" style="object-position:40% 40%"></button>
-      </div>
-    </div>
-    <p class="strip-title">Pendant les formations</p>
-    <div class="strip">
-      <button type="button" data-src="img/equi-formation-echanges.jpg" data-cap="Caravane ÉQUILIBRE : échanges entre participantes"><img src="img/equi-formation-echanges.jpg" alt="Participantes en discussion sous une tente pendant la formation" style="object-position:50% 45%"></button>
-      <button type="button" data-src="img/equi-formation-attentives.jpg" data-cap="Caravane ÉQUILIBRE : participantes attentives"><img src="img/equi-formation-attentives.jpg" alt="Trois jeunes participantes attentives pendant la formation" style="object-position:50% 40%"></button>
-      <button type="button" data-src="img/equi-formation-ecoute.jpg" data-cap="Caravane ÉQUILIBRE : à l'écoute de la formatrice"><img src="img/equi-formation-ecoute.jpg" alt="Deux participantes concentrées pendant la formation" style="object-position:50% 35%"></button>
-      <button type="button" data-src="img/equi-formation-salle.jpg" data-cap="Caravane ÉQUILIBRE : en salle de formation"><img src="img/equi-formation-salle.jpg" alt="Deux participantes applaudissent pendant une session" style="object-position:55% 40%"></button>
+      <div class="carousel" aria-roledescription="carrousel" aria-label="Photos de la caravane ÉQUILIBRE"><div class="c-frame"><div class="c-track" tabindex="0"><div class="c-slide" role="group" aria-roledescription="photo" aria-label="1 sur 8"><button type="button" data-src="img/equi-expo-stand.jpg" data-cap="Journée de clôture : exposition des produits des participantes"><img class="c-bg" src="img/equi-expo-stand.jpg" alt="" aria-hidden="true"><img class="c-img" src="img/equi-expo-stand.jpg" alt="Trois participantes présentent leurs boissons sur leur stand d'exposition"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="2 sur 8"><button type="button" data-src="img/equi-expo-thes.jpg" data-cap="Exposition : thés à la lavande et au safran"><img class="c-bg" src="img/equi-expo-thes.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-thes.jpg" alt="Une participante présente ses thés à la lavande et au safran" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="3 sur 8"><button type="button" data-src="img/equi-expo-legumes.jpg" data-cap="Exposition : produits vivriers"><img class="c-bg" src="img/equi-expo-legumes.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-legumes.jpg" alt="Une participante dispose ses légumes frais sur son stand" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="4 sur 8"><button type="button" data-src="img/equi-expo-mode.jpg" data-cap="Exposition : mode et couture"><img class="c-bg" src="img/equi-expo-mode.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-expo-mode.jpg" alt="Une participante présente ses robes sur un portant" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="5 sur 8"><button type="button" data-src="img/equi-formation-echanges.jpg" data-cap="Caravane ÉQUILIBRE : échanges entre participantes"><img class="c-bg" src="img/equi-formation-echanges.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-echanges.jpg" alt="Participantes en discussion sous une tente pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="6 sur 8"><button type="button" data-src="img/equi-formation-attentives.jpg" data-cap="Caravane ÉQUILIBRE : participantes attentives"><img class="c-bg" src="img/equi-formation-attentives.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-attentives.jpg" alt="Trois jeunes participantes attentives pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="7 sur 8"><button type="button" data-src="img/equi-formation-ecoute.jpg" data-cap="Caravane ÉQUILIBRE : à l'écoute de la formatrice"><img class="c-bg" src="img/equi-formation-ecoute.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-ecoute.jpg" alt="Deux participantes concentrées pendant la formation" loading="lazy"></button></div><div class="c-slide" role="group" aria-roledescription="photo" aria-label="8 sur 8"><button type="button" data-src="img/equi-formation-salle.jpg" data-cap="Caravane ÉQUILIBRE : en salle de formation"><img class="c-bg" src="img/equi-formation-salle.jpg" alt="" aria-hidden="true" loading="lazy"><img class="c-img" src="img/equi-formation-salle.jpg" alt="Deux participantes applaudissent pendant une session" loading="lazy"></button></div></div><span class="c-count" aria-hidden="true"></span><button type="button" class="c-nav c-prev" aria-label="Photo précédente"><svg><use href="#i-left"/></svg></button><button type="button" class="c-nav c-next" aria-label="Photo suivante"><svg><use href="#i-right"/></svg></button></div><div class="c-dots" aria-hidden="true"></div></div>
     </div>
   </div></section>
 
@@ -1372,6 +1368,20 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   }
   [q,fs,fv].forEach(function(el){el.addEventListener('input',render);}); render();
 
+
+  /* ---------- Carrousels photos ---------- */
+  document.querySelectorAll('.carousel').forEach(function(c){
+    var tr=c.querySelector('.c-track'), sl=tr.querySelectorAll('.c-slide'), n=sl.length;
+    var cnt=c.querySelector('.c-count'), pv=c.querySelector('.c-prev'), nx=c.querySelector('.c-next'), dw=c.querySelector('.c-dots');
+    dw.innerHTML=new Array(n+1).join('<i></i>'); var dots=dw.querySelectorAll('i');
+    function idx(){return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));}
+    function upd(){var i=Math.min(n-1,Math.max(0,idx()));cnt.textContent=(i+1)+'/'+n;dots.forEach(function(d,k){d.classList.toggle('on',k===i);});pv.disabled=i===0;nx.disabled=i===n-1;}
+    function go(d){tr.scrollTo({left:(idx()+d)*tr.clientWidth});}
+    pv.addEventListener('click',function(){go(-1);}); nx.addEventListener('click',function(){go(1);});
+    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+    var t; tr.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(upd);},{passive:true});
+    window.addEventListener('resize',upd); if(n<2){pv.hidden=nx.hidden=dw.hidden=cnt.hidden=true;} upd();
+  });
   /* ---------- Visionneuse ---------- */
   var lb=document.getElementById('lightbox'), li=document.getElementById('lb-img'), lc=document.getElementById('lb-cap');
   document.addEventListener('click',function(e){
