@@ -621,6 +621,16 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .mosaic4.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mosaic4.two button{aspect-ratio:4/3}
 .mosaic4.two .m-wide{aspect-ratio:16/9}
+
+.equi{background:var(--surface);border-top:1px solid var(--line)}
+.mosaic4.sq button{aspect-ratio:1/1}
+.mosaic4.sq .m-wide{aspect-ratio:16/9}
+.strip-title{margin:clamp(32px,5vw,48px) 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip button{padding:0;border:0;border-radius:var(--r-md);overflow:hidden;cursor:zoom-in;background:var(--soft);aspect-ratio:4/3}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.strip button:hover img{transform:scale(1.04)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <!-- Pictogrammes -->
@@ -1090,9 +1100,9 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     <div class="act-grid">
       <a class="act" href="#impulsion"><figure><img src="img/panel.jpg" alt="Une participante prend la parole lors d'une rencontre de formation" style="object-position:45% 30%"></figure><div><span class="chip">Janvier à décembre 2027</span><h3>Programme Impulsion 2027</h3><p>300 jeunes dames entrepreneures accompagnées pendant un an, en 5 étapes.</p></div></a>
       <a class="act" href="#abobo" data-scroll="abobo"><figure><img src="img/abobo-energie.jpg" alt="Participantes de la formation au numérique à Abobo" style="object-position:50% 40%"></figure><div><span class="chip">Pour les adhérentes</span><h3>Formations digitales offertes</h3><p>Réseaux sociaux, création de contenus, vente en ligne et intelligence artificielle.</p></div></a>
-      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/octobre-rose-2.jpg" alt="Une adhérente tient le cadre photo de la FJDE-CI lors de la journée Octobre rose" style="object-position:70% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div></a>
+      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/octobre-rose-1.jpg" alt="Deux membres de la fédération en blazer rose lors de la journée Octobre rose" style="object-position:60% 30%"></figure><div><span class="chip">Chaque octobre</span><h3>La journée Octobre rose</h3><p>Sensibilisation et solidarité entre adhérentes, autour de la santé des femmes.</p></div></a>
       <a class="act" href="#actualites"><figure><img src="img/mercredi.jpg" alt="Visuel Le Mercredi des Entrepreneures" style="object-position:50% 30%"></figure><div><span class="chip">Chaque mercredi</span><h3>Le Mercredi des Entrepreneures</h3><p>Un conseil, une inspiration, une question pour avancer dans la semaine.</p></div></a>
-      <a class="act" href="#galerie" data-scroll="galerie"><figure><img src="img/exposition-thes.jpg" alt="Une adhérente présente ses thés à la lavande et au safran" style="object-position:50% 40%"></figure><div><span class="chip">Réseau</span><h3>Rencontres et expositions</h3><p>Panels, échanges et présentation des produits des adhérentes.</p></div></a>
+      <a class="act" href="#equilibre" data-scroll="equilibre"><figure><img src="img/equi-expo-stand.jpg" alt="Participantes de la caravane ÉQUILIBRE sur leur stand d'exposition" style="object-position:50% 30%"></figure><div><span class="chip">Dans les communes</span><h3>Caravane ÉQUILIBRE</h3><p>Des formations dans les communes, clôturées par une exposition des produits des participantes.</p></div></a>
       <a class="act" href="#institutions" data-scroll="institutions"><figure><img src="img/instit-ambassade.jpg" alt="Cérémonie officielle aux côtés de l'Ambassade des États-Unis en Côte d'Ivoire" style="object-position:55% 30%"></figure><div><span class="chip">Institutions</span><h3>Rayonnement institutionnel</h3><p>Cérémonies officielles et rencontres avec les partenaires diplomatiques et les institutions nationales.</p></div></a>
     </div>
   </div></section>
@@ -1140,6 +1150,30 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <button type="button" class="m-wide" data-src="img/abobo-energie.jpg" data-cap="Formation au numérique à Abobo, août 2024"><img src="img/abobo-energie.jpg" alt="Participantes en t-shirt FJDE-CI, bras levés, pendant la formation à Abobo" style="object-position:50% 40%"></button>
       <button type="button" data-src="img/abobo-salle.jpg" data-cap="Les participantes de la formation au numérique à Abobo"><img src="img/abobo-salle.jpg" alt="La salle de formation remplie de participantes à Abobo" style="object-position:50% 55%"></button>
       <button type="button" data-src="img/abobo-participantes.jpg" data-cap="Participantes attentives pendant la formation"><img src="img/abobo-participantes.jpg" alt="Participantes attentives, assises aux tables de la formation" style="object-position:50% 55%"></button>
+    </div>
+  </div></section>
+
+  <section class="band equi" id="equilibre"><div class="wrap">
+    <div class="evt-feature">
+      <div class="evt-txt">
+        <span class="eyebrow">Caravane de formation dans les communes</span>
+        <h2>La caravane <em class="gold">ÉQUILIBRE</em></h2>
+        <p class="evt-lead">À l'issue de chaque programme de formation de notre caravane ÉQUILIBRE, déployée dans les différentes communes, la FJDE-CI organise une journée spéciale de clôture.</p>
+        <div class="evt-goal"><p>Cette journée est marquée par une exposition des produits et services des participantes. Elle constitue un cadre privilégié de valorisation des compétences acquises, de visibilité pour les femmes entrepreneures et de mise en relation entre les participantes, les partenaires et les acteurs économiques.</p></div>
+      </div>
+      <div class="mosaic4 sq">
+        <button type="button" class="m-wide" data-src="img/equi-expo-stand.jpg" data-cap="Journée de clôture : exposition des produits des participantes"><img src="img/equi-expo-stand.jpg" alt="Trois participantes présentent leurs boissons sur leur stand d'exposition" style="object-position:50% 30%"></button>
+        <button type="button" data-src="img/equi-expo-thes.jpg" data-cap="Exposition : thés à la lavande et au safran"><img src="img/equi-expo-thes.jpg" alt="Une participante présente ses thés à la lavande et au safran" style="object-position:45% 50%"></button>
+        <button type="button" data-src="img/equi-expo-legumes.jpg" data-cap="Exposition : produits vivriers"><img src="img/equi-expo-legumes.jpg" alt="Une participante dispose ses légumes frais sur son stand" style="object-position:55% 50%"></button>
+        <button type="button" data-src="img/equi-expo-mode.jpg" data-cap="Exposition : mode et couture"><img src="img/equi-expo-mode.jpg" alt="Une participante présente ses robes sur un portant" style="object-position:40% 40%"></button>
+      </div>
+    </div>
+    <p class="strip-title">Pendant les formations</p>
+    <div class="strip">
+      <button type="button" data-src="img/equi-formation-echanges.jpg" data-cap="Caravane ÉQUILIBRE : échanges entre participantes"><img src="img/equi-formation-echanges.jpg" alt="Participantes en discussion sous une tente pendant la formation" style="object-position:50% 45%"></button>
+      <button type="button" data-src="img/equi-formation-attentives.jpg" data-cap="Caravane ÉQUILIBRE : participantes attentives"><img src="img/equi-formation-attentives.jpg" alt="Trois jeunes participantes attentives pendant la formation" style="object-position:50% 40%"></button>
+      <button type="button" data-src="img/equi-formation-ecoute.jpg" data-cap="Caravane ÉQUILIBRE : à l'écoute de la formatrice"><img src="img/equi-formation-ecoute.jpg" alt="Deux participantes concentrées pendant la formation" style="object-position:50% 35%"></button>
+      <button type="button" data-src="img/equi-formation-salle.jpg" data-cap="Caravane ÉQUILIBRE : en salle de formation"><img src="img/equi-formation-salle.jpg" alt="Deux participantes applaudissent pendant une session" style="object-position:55% 40%"></button>
     </div>
   </div></section>
 
@@ -1264,7 +1298,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   function route(){
     var h=(location.hash||'').slice(1); var target=null;
     var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
-    var anchors={galerie:'activites',leaders:'activites',institutions:'activites',abobo:'activites',parcours:'impulsion'}; if(anchors[h]){target=h;h=anchors[h];}
+    var anchors={galerie:'activites',leaders:'activites',institutions:'activites',abobo:'activites',equilibre:'activites',parcours:'impulsion'}; if(anchors[h]){target=h;h=anchors[h];}
     if(!views[h])h='accueil';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==h;});
     navLinks.forEach(function(a){if(a.dataset.page===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
