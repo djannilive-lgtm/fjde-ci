@@ -810,6 +810,25 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .video-box{min-width:0}
 .video-box video{width:100%;aspect-ratio:16/9;border-radius:var(--r-lg);background:#000;box-shadow:var(--shadow);display:block}
 .video-cap{font-size:.85rem;color:var(--muted);margin-top:10px}
+.ep-head{margin:clamp(36px,5vw,56px) 0 16px;font:600 1.25rem/1.2 var(--f-display);display:flex;align-items:baseline;gap:12px}
+.ep-head small{font:600 .8rem var(--f-body);color:var(--muted);letter-spacing:.04em}
+.ep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ep{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;width:100%;border-radius:var(--r-lg);padding:8px;transition:background .25s}
+.ep:hover{background:rgba(255,255,255,.6)}
+.ep:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ep-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.ep-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ep:hover .ep-thumb img{transform:scale(1.05)}
+.ep-play{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:rgba(77,9,108,.85);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ep-play::after{content:"";position:absolute;left:15px;top:12px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ep-dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;font-size:.7rem;font-weight:600;padding:2px 6px;border-radius:6px}
+.ep-txt{display:grid;gap:2px;line-height:1.3}
+.ep-txt b{font-size:.92rem;color:var(--ink,#22172B)}
+.ep-txt small{font-size:.78rem;color:var(--muted)}
+.ep[aria-current="true"]{background:#fff;box-shadow:var(--shadow)}
+.ep[aria-current="true"] .ep-play{background:var(--gold,#C9A227)}
+@media (max-width:1000px){.ep-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.ep-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .media-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,5vw,64px);align-items:center}
 .media-home h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin:14px 0 14px}
 .media-home p{color:var(--muted);max-width:54ch}
@@ -1684,20 +1703,24 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
     </div>
   </div></section>
 
-  <section class="band actus" id="emission"><div class="wrap evt-feature">
+  <section class="band actus" id="emission"><div class="wrap">
+    <div class="evt-feature">
     <div class="evt-txt">
       <span class="eyebrow">L'émission</span>
       <h2>À la rencontre d'une <em class="gold">leader</em></h2>
       <p class="evt-lead">Une émission inspirante qui met en lumière les jeunes dames entrepreneures de Côte d'Ivoire et d'Afrique.</p>
       <ul class="mag-tags"><li>Elles entreprennent</li><li>Elles innovent</li><li>Elles changent l'Afrique</li></ul>
-      <p style="margin-top:16px">Dans cet épisode&nbsp;: <strong>Mme Keita</strong>, entrepreneure, nous ouvre les portes de son activité.</p>
+      <p style="margin-top:16px" id="ep-now">Dans cet épisode&nbsp;: <strong>Mme Keita</strong>, entrepreneure, nous ouvre les portes de son activité.</p>
     </div>
     <div class="video-box">
-      <video controls preload="none" playsinline poster="img/emission-keita.jpg" aria-label="À la rencontre d'une leader : épisode avec Mme Keita, entrepreneure">
+      <video id="ep-video" controls preload="none" playsinline poster="img/emission-keita.jpg" aria-label="À la rencontre d'une leader : épisode avec Mme Keita, entrepreneure">
         <source src="video/rencontre-leader-mme-keita.mp4" type="video/mp4">
       </video>
-      <p class="video-cap">À la rencontre d'une leader · Mme Keita, entrepreneure · 3 min 27</p>
+      <p class="video-cap" id="ep-cap">À la rencontre d'une leader · Mme Keita, entrepreneure · 3 min 27</p>
     </div>
+    </div>
+    <h3 class="ep-head">Tous les épisodes <small>5 reportages</small></h3>
+    <ul class="ep-list"><li><button type="button" class="ep" data-video="video/rencontre-leader-mme-keita.mp4" data-poster="img/emission-keita.jpg" data-name="Mme Keita" data-role="entrepreneure" data-dur="3 min 27" aria-current="true"><span class="ep-thumb"><img src="img/emission-keita.jpg" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span><span class="ep-dur">3 min 27</span></span><span class="ep-txt"><b>Mme Keita</b><small>entrepreneure</small></span></button></li><li><button type="button" class="ep" data-video="video/reportage-kouadio-adelle.mp4" data-poster="img/emission-kouadio-adelle.jpg" data-name="Kouadio Adelle" data-role="entrepreneure" data-dur="7 min 05"><span class="ep-thumb"><img src="img/emission-kouadio-adelle.jpg" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span><span class="ep-dur">7 min 05</span></span><span class="ep-txt"><b>Kouadio Adelle</b><small>entrepreneure</small></span></button></li><li><button type="button" class="ep" data-video="video/reportage-traore-madjouma.mp4" data-poster="img/emission-traore-madjouma.jpg" data-name="Traoré Madjouma" data-role="entrepreneure" data-dur="4 min 43"><span class="ep-thumb"><img src="img/emission-traore-madjouma.jpg" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span><span class="ep-dur">4 min 43</span></span><span class="ep-txt"><b>Traoré Madjouma</b><small>entrepreneure</small></span></button></li><li><button type="button" class="ep" data-video="video/reportage-rachidatou.mp4" data-poster="img/emission-rachidatou.jpg" data-name="Nombre Rachidatou" data-role="entrepreneure, Rachida Boutique" data-dur="3 min 54"><span class="ep-thumb"><img src="img/emission-rachidatou.jpg" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span><span class="ep-dur">3 min 54</span></span><span class="ep-txt"><b>Nombre Rachidatou</b><small>entrepreneure, Rachida Boutique</small></span></button></li><li><button type="button" class="ep" data-video="video/reportage-boutique-tissus.mp4" data-poster="img/emission-boutique-tissus.jpg" data-name="Une leader du textile" data-role="à la tête d'une boutique de pagnes et de tissus" data-dur="3 min 58"><span class="ep-thumb"><img src="img/emission-boutique-tissus.jpg" alt="" loading="lazy"><span class="ep-play" aria-hidden="true"></span><span class="ep-dur">3 min 58</span></span><span class="ep-txt"><b>Une leader du textile</b><small>Boutique de pagnes et de tissus</small></span></button></li></ul>
   </div></section>
 </div>
 
@@ -1958,6 +1981,18 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   route();
   setTimeout(loadFb,50);
 })();
+
+/* Épisodes de l'émission */
+(function(){var v=document.getElementById('ep-video');if(!v)return;var cap=document.getElementById('ep-cap'),now=document.getElementById('ep-now');
+document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.ep').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');
+ var n=b.dataset.name,r=b.dataset.role;v.pause();v.poster=b.dataset.poster;v.querySelector('source').src=b.dataset.video;v.load();
+ v.setAttribute('aria-label',"À la rencontre d'une leader : épisode avec "+n+", "+r);
+ cap.textContent="À la rencontre d'une leader · "+n+", "+r+" · "+b.dataset.dur;
+ now.innerHTML="Dans cet épisode\u00a0: <strong></strong>, "+r+", nous ouvre les portes de son activité.";now.querySelector('strong').textContent=n;
+ var p=v.play();if(p&&p.catch)p.catch(function(){});
+ var top=v.getBoundingClientRect().top;if(top<0||top>innerHeight*.6)v.scrollIntoView({behavior:'smooth',block:'center'});
+});});})();
 </script>
 
 </html>
