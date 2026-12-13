@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="img/symbole.png">
 <meta name="theme-color" content="#4D096C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FJDE-CI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="FJDE-CI · Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire">
 <meta property="og:image" content="img/logo.png">
 <title>FJDE-CI</title>
@@ -99,7 +105,7 @@ em.gold{font-style:italic;color:var(--gold-ink);font-weight:500}
 .nav a:hover{color:var(--brand-ink);background:var(--soft)}
 .nav .btn{margin-left:10px;padding:12px 20px}
 .menu-btn{display:none;margin-left:auto;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;font:700 .9rem var(--f-body);cursor:pointer;align-items:center;gap:8px}
-@media (max-width:1140px){
+@media (max-width:1290px){
   .brand small{display:none}
   .menu-btn{display:inline-flex}
   .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);
@@ -385,7 +391,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .nav .has-sub:hover .sub,.nav .has-sub:focus-within .sub,.nav .has-sub.open .sub{display:flex}
 .nav .sub a{border-radius:10px}
 .nav a[aria-current="page"],.nav .sub-btn.current{color:var(--brand-ink);background:var(--soft)}
-@media (max-width:1140px){
+@media (max-width:1290px){
   .nav .sub-btn{display:none}
   .nav .sub{position:static;display:flex;border:0;box-shadow:none;padding:0;min-width:0;background:transparent}
 }
@@ -877,6 +883,69 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
 .lw-name{font-size:.9rem;font-weight:600;color:#3A2B44;max-width:24ch;line-height:1.35}
 .lw-more{margin:clamp(32px,5vw,48px) auto 0;max-width:72ch;text-align:center;color:#665770;font-size:.95rem}
 @media (max-width:900px){.logo-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Espace membre ===== */
+.nav{order:1}
+.btn-member{order:2;flex:none;position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:2px solid var(--brand);color:var(--brand-ink);font:700 .9rem/1 var(--f-body);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn-member svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-member:hover,.btn-member[aria-current="page"]{background:var(--brand);color:var(--on-brand)}
+.btn-member .dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.site-header .wrap{max-width:1340px}
+@media (min-width:1291px){.brand small{display:none}.site-header .wrap{gap:12px}.nav a,.nav .sub-btn{padding-inline:10px}.nav .btn{margin-left:6px;padding-inline:18px}}
+@media (max-width:1290px){.btn-member{margin-left:auto;order:0}.menu-btn{margin-left:8px}}
+@media (max-width:480px){.site-header .wrap{gap:10px}.btn-member{padding:8px 11px;font-size:.8rem;border-width:1.5px}.btn-member svg{display:none}.site-header .menu-btn{padding:9px 12px;margin-left:6px}}
+@media (max-width:350px){.brand b{font-size:1rem}.brand-badge{width:38px;height:38px}.brand-badge img{width:24px}}
+.mb-band{padding-top:clamp(32px,5vw,56px)}
+.mb-alert{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:28px}
+.mb-alert p{flex:1 1 220px;margin:0}
+.mb-alert .btn{padding:12px 20px}
+.mb-alert-ico svg{width:26px;height:26px;stroke:var(--gold-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.mb-hello{margin-top:14px;font-weight:600;color:var(--gold)}
+.mb-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:clamp(28px,4vw,44px)}
+.mb-tile{display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.mb-tile:hover{transform:translateY(-3px);border-color:var(--brand-ink)}
+.mb-tile .pastille{width:50px;height:50px}.mb-tile .pastille svg{width:24px;height:24px}
+.mb-tile b{font-size:.88rem;line-height:1.25}
+.mb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.mb-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:grid;gap:14px;scroll-margin-top:96px;min-width:0}
+.mb-wide{grid-column:1/-1}
+.mb-card h2{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+.mb-kicker{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink)}
+.mb-note{color:var(--muted);font-size:.95rem;margin:0}
+.mb-note a,.mb-soon a{color:var(--brand-ink);font-weight:700}
+.mb-form{display:grid;gap:14px}
+.mb-form .btn{justify-self:start;line-height:1.25;text-align:center}
+.field label small{font-weight:500;letter-spacing:0}
+.mb-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mb-link{background:none;border:0;padding:6px 0;font:600 .85rem var(--f-body);color:var(--muted);text-decoration:underline;cursor:pointer}
+.mb-steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.mb-steps li::marker{font-weight:800;color:var(--brand-ink)}
+.mb-ico svg{width:18px;height:18px;stroke:var(--brand-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.mb-qr{display:flex;align-items:center;gap:18px}
+.mb-qr img{border-radius:12px;border:1px solid var(--line);background:#fff;flex:none}
+.mb-qr p{margin:0;color:var(--muted);font-size:.92rem}
+.mb-pay{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
+.mb-pay-how{display:grid;gap:18px;min-width:0}
+.mb-wave-qr{margin:0;display:grid;justify-items:center;gap:8px;padding:16px;border-radius:var(--r-md);background:#fff;border:1px solid var(--line)}
+.mb-wave-qr img{width:200px;height:200px;object-fit:contain}
+.mb-wave-qr figcaption{font-size:.82rem;color:#4b3b55;font-weight:600}
+.btn-wave{background:#1DC8F2;color:#06222E}
+.btn-wave:hover{background:#12A9CF}
+.mb-soon{background:var(--soft);border-radius:var(--r-sm);padding:14px 16px;font-size:.93rem}
+.mb-rappel{border-top:1px dashed var(--line);padding-top:14px}
+.mb-sent{background:var(--soft);border-radius:var(--r-sm);padding:14px 16px;font-size:.93rem;font-weight:600}
+.mb-sent a,.mb-sent-alt a{color:var(--brand-ink)}
+.mb-hist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mb-hist li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg)}
+.mb-hist b{font-size:.95rem}.mb-hist small{color:var(--muted);font-size:.8rem;grid-column:1/-1}
+.mb-hist .amt{font-weight:800;color:var(--brand-ink)}
+.mb-empty{color:var(--muted);font-size:.92rem;margin:0}
+.mb-links{display:flex;flex-wrap:wrap;gap:10px}
+.mb-links .btn{padding:12px 18px}
+#m-infos .socials{margin-top:4px}
+@media (max-width:1000px){.mb-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.mb-grid{grid-template-columns:minmax(0,1fr)}.mb-pay{grid-template-columns:minmax(0,1fr)}.mb-wave-qr{justify-self:start}}
+@media (max-width:480px){.mb-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mb-qr{flex-direction:column;align-items:flex-start}}
 </style>
 
 <!-- Pictogrammes -->
@@ -904,6 +973,13 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 011.5 1.5v9A1.5 1.5 0 0119 17H10l-4.5 3.5V17H5a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 015 5z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13h3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15z"/><path d="M10 20a2 2 0 004 0"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 4l4 3.5"/><path d="M8 10.5H6.5A1.5 1.5 0 005 12v7a1.5 1.5 0 001.5 1.5h11A1.5 1.5 0 0019 19v-7a1.5 1.5 0 00-1.5-1.5H16"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -912,6 +988,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <span class="brand-badge"><img src="img/symbole.png" alt=""></span>
       <span><b>FJDE-CI</b><small>Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</small></span>
     </a>
+    <a class="btn-member" href="#membre" id="btn-member"><svg aria-hidden="true"><use href="#i-card"/></svg><span>Espace membre</span><i class="dot" hidden></i></a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#accueil" data-page="accueil">Accueil</a>
@@ -1410,7 +1487,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <div class="done" id="adh-done" hidden>
           <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <h3 style="font-size:1.6rem">Merci, votre demande est prête.</h3>
-          <p>Dans la version en ligne, vous serez redirigée vers le paiement de la cotisation, puis vous recevrez un message de bienvenue sur WhatsApp et par e-mail.</p>
+          <p>Votre demande s'ouvre dans WhatsApp&nbsp;: touchez <strong>Envoyer</strong> pour la transmettre à la fédération. <span class="mb-sent-alt"></span></p>
         </div>
         <div class="form-nav" id="adh-nav">
           <button type="button" class="btn btn-ghost" id="prev" hidden>Retour</button>
@@ -1795,8 +1872,165 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
       <div class="field"><label for="c-obj">Objet</label><select id="c-obj"><option>Je souhaite adhérer</option><option>Programme Impulsion 2027</option><option>Programme ÉQUILIBRE</option><option>Accueillir la caravane ÉQUILIBRE dans ma ville ou commune</option><option>Je souhaite devenir partenaire</option><option>Presse et médias</option><option>Magazine Leader au Féminin</option><option>Autre demande</option></select></div>
       <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
       <button class="btn btn-brand" type="submit">Envoyer le message</button>
-      <p class="msg-ok" id="ct-ok" hidden>Votre message est prêt. Dans la version en ligne, il sera transmis à la fédération et vous recevrez un accusé de réception.</p>
+      <p class="msg-ok" id="ct-ok" hidden>Votre message s'ouvre dans WhatsApp&nbsp;: touchez <strong>Envoyer</strong> pour le transmettre. <span class="mb-sent-alt"></span></p>
     </form>
+  </div></section>
+</div>
+
+<!-- ===================== ESPACE MEMBRE ===================== -->
+<div class="view" data-view="membre" data-title="Espace membre" hidden>
+  <section class="page-hero"><div class="wrap">
+    <div><nav class="crumbs" aria-label="Fil d'Ariane"><a href="#accueil">Accueil</a><span>/</span><span>Espace membre</span></nav>
+      <h1>Votre <em>espace membre</em>.</h1>
+      <p>Installez l'application FJDE-CI sur votre téléphone, réglez votre cotisation avec Wave et écrivez à la fédération en quelques secondes.</p>
+      <p class="mb-hello" id="mb-hello" hidden>Bonjour <strong></strong>, heureuse de vous retrouver.</p></div>
+    <div class="ph-img"><img src="img/adh-cadre.jpg" alt="" style="object-position:70% 30%"></div>
+  </div></section>
+  <div class="frise" aria-hidden="true"></div>
+
+  <section class="band mb-band"><div class="wrap">
+    <div class="mb-alert" id="mb-alert" role="status" hidden>
+      <span class="mb-alert-ico" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
+      <p><strong>Cotisation de <span data-mois-courant></span></strong> : pensez à la régler.</p>
+      <a class="btn btn-gold" href="#m-payer">Payer maintenant</a>
+    </div>
+
+    <nav class="mb-tiles" aria-label="Raccourcis de l'espace membre">
+      <a class="mb-tile" href="#m-installer"><span class="pastille"><svg><use href="#i-download"/></svg></span><b>Installer l'application</b></a>
+      <a class="mb-tile" href="#m-payer"><span class="pastille"><svg><use href="#i-wallet"/></svg></span><b>Payer ma cotisation</b></a>
+      <a class="mb-tile" href="#m-historique"><span class="pastille"><svg><use href="#i-list"/></svg></span><b>Mes paiements</b></a>
+      <a class="mb-tile" href="#m-messages"><span class="pastille"><svg><use href="#i-chat"/></svg></span><b>Écrire à la fédération</b></a>
+      <a class="mb-tile" href="#m-carte"><span class="pastille"><svg><use href="#i-card"/></svg></span><b>Carte de membre</b></a>
+      <a class="mb-tile" href="#actualites"><span class="pastille"><svg><use href="#i-bell"/></svg></span><b>Actualités</b></a>
+    </nav>
+
+    <div class="mb-grid">
+
+      <section class="mb-card" id="m-profil" aria-labelledby="mp-t">
+        <span class="mb-kicker">Mon profil</span>
+        <h2 id="mp-t">Qui êtes-vous&nbsp;?</h2>
+        <p class="mb-note">Pas de mot de passe&nbsp;: ces informations restent enregistrées sur votre téléphone et remplissent les formulaires à votre place.</p>
+        <form class="mb-form" id="mb-profil-form">
+          <div class="field"><label for="mp-nom">Nom et prénoms</label><input id="mp-nom" name="nom" required autocomplete="name"></div>
+          <div class="row2">
+            <div class="field"><label for="mp-tel">Téléphone WhatsApp</label><input id="mp-tel" name="tel" type="tel" required placeholder="07 00 00 00 00" autocomplete="tel"></div>
+            <div class="field"><label for="mp-num">N° de membre <small>(si vous l'avez)</small></label><input id="mp-num" name="num" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="mp-ent">Entreprise ou activité</label><input id="mp-ent" name="entreprise" autocomplete="organization"></div>
+          <div class="mb-actions"><button class="btn btn-brand" type="submit">Enregistrer</button><button class="mb-link" type="button" id="mp-oubli" hidden>Effacer mes informations de ce téléphone</button></div>
+          <p class="msg-ok" id="mp-ok" role="status" hidden>C'est enregistré sur ce téléphone.</p>
+        </form>
+      </section>
+
+      <section class="mb-card" id="m-installer" aria-labelledby="mi-t">
+        <span class="mb-kicker">Application</span>
+        <h2 id="mi-t">Installer FJDE-CI sur votre téléphone</h2>
+        <p class="mb-note">Gratuit, sans passer par Play Store ni App Store. L'icône FJDE-CI apparaît sur votre écran d'accueil et s'ouvre comme une application.</p>
+        <div class="mb-inst" data-inst="installed" hidden><p class="msg-ok">L'application est installée sur cet appareil.</p></div>
+        <div class="mb-inst" data-inst="prompt" hidden><button class="btn btn-gold" type="button" id="mi-btn"><svg><use href="#i-download" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Installer l'application</button></div>
+        <div class="mb-inst" data-inst="ios" hidden>
+          <ol class="mb-steps">
+            <li>Ouvrez <strong>fjdeci.org</strong> dans <strong>Safari</strong>.</li>
+            <li>Touchez le bouton <strong>Partager</strong> <span class="mb-ico" aria-hidden="true"><svg><use href="#i-share"/></svg></span> en bas de l'écran.</li>
+            <li>Choisissez <strong>Sur l'écran d'accueil</strong>, puis <strong>Ajouter</strong>.</li>
+          </ol>
+        </div>
+        <div class="mb-inst" data-inst="android" hidden>
+          <ol class="mb-steps">
+            <li>Ouvrez <strong>fjdeci.org</strong> dans <strong>Chrome</strong>.</li>
+            <li>Touchez le menu <strong>⋮</strong> en haut à droite.</li>
+            <li>Choisissez <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+          </ol>
+        </div>
+        <div class="mb-inst mb-qr" data-inst="desktop" hidden>
+          <img src="img/qr-espace-membre.png" alt="QR code vers fjdeci.org, espace membre" width="132" height="132">
+          <p>Scannez ce code avec l'appareil photo de votre téléphone pour ouvrir l'espace membre, puis installez l'application.</p>
+        </div>
+      </section>
+
+      <section class="mb-card mb-wide" id="m-payer" aria-labelledby="mpay-t">
+        <span class="mb-kicker">Cotisation</span>
+        <h2 id="mpay-t">Payer ma cotisation avec Wave</h2>
+        <div class="mb-pay">
+          <div class="mb-pay-how">
+            <ol class="mb-steps">
+              <li>Choisissez le mois et vérifiez le montant.</li>
+              <li>Payez avec Wave<span data-wave-num-txt></span>. Dans le motif, indiquez <strong>votre nom</strong> et le mois.</li>
+              <li>Revenez ici et touchez <strong>«&nbsp;J'ai payé&nbsp;»</strong> pour prévenir la fédération.</li>
+            </ol>
+            <form class="mb-form" id="mb-pay-form">
+              <div class="row2">
+                <div class="field"><label for="pay-mois">Mois concerné</label><select id="pay-mois" name="mois" required></select></div>
+                <div class="field"><label for="pay-montant">Montant (FCFA)</label><input id="pay-montant" name="montant" type="number" inputmode="numeric" min="100" step="1" required></div>
+              </div>
+              <div class="mb-actions">
+                <a class="btn btn-wave" id="pay-wave" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-wallet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Payer avec Wave</a>
+                <button class="btn btn-ghost" type="button" id="pay-copy" hidden>Copier le numéro Wave</button>
+              </div>
+              <div class="mb-soon" id="pay-soon" hidden>Le paiement Wave en ligne sera ouvert très bientôt. En attendant, la trésorerie vous indique comment payer&nbsp;: <a href="https://wa.me/2250715719442" target="_blank" rel="noopener">écrire sur WhatsApp</a>.</div>
+              <div class="field"><label for="pay-ref">Référence de la transaction Wave <small>(facultatif)</small></label><input id="pay-ref" name="ref" autocomplete="off" placeholder="Ex. : T_ABC123…"></div>
+              <button class="btn btn-brand" type="submit">J'ai payé, je préviens la fédération</button>
+              <div class="mb-sent" hidden></div>
+            </form>
+          </div>
+          <figure class="mb-wave-qr" id="pay-qr" hidden>
+            <img src="" alt="QR code Wave de la FJDE-CI" width="220" height="220">
+            <figcaption>Scannez avec l'application Wave</figcaption>
+          </figure>
+        </div>
+        <p class="mb-note mb-rappel">Envie d'un rappel chaque mois&nbsp;? <a href="rappel-cotisation.ics">Ajouter le rappel du 5 de chaque mois à mon agenda</a>.</p>
+      </section>
+
+      <section class="mb-card" id="m-historique" aria-labelledby="mh-t">
+        <span class="mb-kicker">Historique</span>
+        <h2 id="mh-t">Mes paiements</h2>
+        <p class="mb-note">Les paiements que vous avez signalés depuis ce téléphone. La fédération les vérifie dans son compte Wave.</p>
+        <ul class="mb-hist" id="mb-hist"></ul>
+        <p class="mb-empty" id="mb-hist-vide">Aucun paiement signalé pour le moment.</p>
+      </section>
+
+      <section class="mb-card" id="m-messages" aria-labelledby="mm-t">
+        <span class="mb-kicker">Échanger</span>
+        <h2 id="mm-t">Écrire à la fédération</h2>
+        <p class="mb-note">Réclamation, suggestion ou information&nbsp;: votre message part directement sur le WhatsApp de la fédération.</p>
+        <form class="mb-form" id="mb-msg-form">
+          <div class="field"><label for="mm-type">Type de message</label><select id="mm-type" name="type" required><option>Suggestion</option><option>Réclamation</option><option>Information à partager</option><option>Question</option></select></div>
+          <div class="field"><label for="mm-sujet">Sujet</label><input id="mm-sujet" name="sujet" required></div>
+          <div class="field"><label for="mm-msg">Votre message</label><textarea id="mm-msg" name="message" required></textarea></div>
+          <button class="btn btn-brand" type="submit">Envoyer</button>
+          <div class="mb-sent" hidden></div>
+        </form>
+      </section>
+
+      <section class="mb-card" id="m-carte" aria-labelledby="mc-t">
+        <span class="mb-kicker">Carte de membre</span>
+        <h2 id="mc-t">Demander ma carte de membre</h2>
+        <p class="mb-note">Après l'envoi, ajoutez une photo d'identité récente dans la discussion WhatsApp.</p>
+        <form class="mb-form" id="mb-carte-form">
+          <div class="field"><label for="mc-type">Ma demande</label><select id="mc-type" name="type" required><option>Première carte</option><option>Renouvellement</option><option>Carte perdue ou abîmée</option></select></div>
+          <div class="field"><label for="mc-commune">Ville et commune</label><input id="mc-commune" name="commune" required placeholder="Abidjan, Cocody"></div>
+          <div class="field"><label for="mc-note">Précision <small>(facultatif)</small></label><input id="mc-note" name="note"></div>
+          <button class="btn btn-brand" type="submit">Envoyer ma demande</button>
+          <div class="mb-sent" hidden></div>
+        </form>
+      </section>
+
+      <section class="mb-card" id="m-infos" aria-labelledby="mf-t">
+        <span class="mb-kicker">Rester informée</span>
+        <h2 id="mf-t">Actualités et activités</h2>
+        <p class="mb-note">Suivez les formations, rencontres et campagnes de la fédération.</p>
+        <div class="mb-links">
+          <a class="btn btn-ghost" href="#actualites">Lire les actualités</a>
+          <a class="btn btn-ghost" href="#activites">Nos activités</a>
+        </div>
+        <div class="socials on-light" aria-label="Nous suivre">
+          <a class="soc" href="https://www.facebook.com/share/1MNg3ECK61/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg><use href="#s-fb"/></svg></a>
+          <a class="soc" href="https://www.tiktok.com/@federationfjdeci1" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg><use href="#s-tt"/></svg></a>
+          <a class="soc" href="https://wa.me/2250715719442" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg><use href="#s-wa"/></svg></a>
+        </div>
+      </section>
+
+    </div>
   </div></section>
 </div>
 
@@ -1813,7 +2047,7 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
         <a class="soc" href="tel:+2250715719442" aria-label="Appeler" title="+225 07 15 71 94 42"><svg><use href="#s-tel"/></svg></a>
       </div></div>
       <div><h4>La fédération</h4><ul><li><a href="#federation">Qui sommes-nous</a></li><li><a href="#gouvernance">Gouvernance</a></li><li><a href="#partenaires">Partenaires</a></li><li><a href="#impulsion">Impulsion 2027</a></li><li><a href="#equilibre-programme">ÉQUILIBRE</a></li></ul></div>
-      <div><h4>Le réseau</h4><ul><li><a href="#adhesion">Devenir adhérente</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#activites">Nos activités</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#magazine">Magazine Leader au Féminin</a></li></ul></div>
+      <div><h4>Le réseau</h4><ul><li><a href="#adhesion">Devenir adhérente</a></li><li><a href="#membre">Espace membre</a></li><li><a href="#annuaire">Annuaire</a></li><li><a href="#activites">Nos activités</a></li><li><a href="#actualites">Actualités</a></li><li><a href="#magazine">Magazine Leader au Féminin</a></li></ul></div>
       <div><h4>Nous joindre</h4><ul><li>Cocody Angré 8<sup>e</sup> tranche, Star 10</li><li>Orange&nbsp;: <a href="tel:+2250715719442">07 15 71 94 42</a> · <a href="tel:+2250712584204">07 12 58 42 04</a></li><li>Moov&nbsp;: <a href="tel:+2250140644034">01 40 64 40 34</a> · <a href="tel:+2250151709325">01 51 70 93 25</a></li><li><a href="mailto:federationfjdeci@gmail.com">federationfjdeci@gmail.com</a></li><li><a href="https://www.facebook.com/share/1MNg3ECK61/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@federationfjdeci1" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 FJDE-CI · Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire</span><span>Des femmes compétentes, une économie meilleure&nbsp;!</span></div>
@@ -1838,13 +2072,14 @@ dialog.lightbox img{max-height:80vh;width:auto;margin-inline:auto;border-radius:
   function route(){
     var h=(location.hash||'').slice(1); var target=null;
     var alias={programmes:'impulsion',evenements:'activites'}; if(alias[h])h=alias[h];
-    var alias2={equilibre:'equilibre-programme',galerie:'activites'}; if(alias2[h])h=alias2[h];
-    var anchors={'nos-partenaires':'partenaires',emission:'magazine',formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion'};
+    var alias2={equilibre:'equilibre-programme',galerie:'activites','espace-membre':'membre'}; if(alias2[h])h=alias2[h];
+    var anchors={'nos-partenaires':'partenaires',emission:'magazine',formations:'activites',reseau:'activites','institutions-partenaires':'activites','programmes-phares':'accueil',remerciements:'partenaires',parcours:'impulsion','m-profil':'membre','m-installer':'membre','m-payer':'membre','m-historique':'membre','m-messages':'membre','m-carte':'membre','m-infos':'membre'};
     document.querySelectorAll('.cat-panel section[id]').forEach(function(x){anchors[x.id]='activites';});
     if(anchors[h]){target=h;h=anchors[h];}
     if(target&&window.showCat){var el=document.getElementById(target);var pn=el&&(el.classList.contains('cat-panel')?el:el.closest('.cat-panel'));if(!pn&&document.getElementById('panel-'+target))pn=document.getElementById('panel-'+target);if(pn){window.showCat(pn.id.replace('panel-',''));if(pn.id==='panel-'+target)target='cat-anchor';}}
     if(!views[h])h='accueil';
     Object.keys(views).forEach(function(k){views[k].hidden=k!==h;});
+    var bm=document.getElementById('btn-member');if(bm){if(h==='membre')bm.setAttribute('aria-current','page');else bm.removeAttribute('aria-current');}
     navLinks.forEach(function(a){if(a.dataset.page===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     subs.forEach(function(w){var b=w.querySelector('.sub-btn');b.classList.toggle('current',b.dataset.group.split(' ').indexOf(h)>-1);});
     document.title=(h==='accueil'?'FJDE-CI':views[h].dataset.title+' · FJDE-CI');
@@ -1993,6 +2228,138 @@ document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',
  var p=v.play();if(p&&p.catch)p.catch(function(){});
  var top=v.getBoundingClientRect().top;if(top<0||top>innerHeight*.6)v.scrollIntoView({behavior:'smooth',block:'center'});
 });});})();
+
+/* ===================== Espace membre ===================== */
+(function(){
+  /* --- Réglages : à compléter quand la FJDE-CI aura ses informations Wave --- */
+  var CFG={
+    whatsapp:'2250715719442',          /* WhatsApp de la fédération (sans + ni espaces) */
+    email:'federationfjdeci@gmail.com',
+    waveLien:'',                        /* lien de paiement Wave (Wave Business), ex. https://pay.wave.com/m/... */
+    waveNumero:'',                      /* numéro Wave qui reçoit les cotisations, ex. 07 00 00 00 00 */
+    waveQr:'',                          /* image du QR code Wave, ex. img/wave-qr-fjde.png */
+    montant:0,                          /* cotisation mensuelle en FCFA (0 = la membre saisit le montant) */
+    rappelDes:1                         /* jour du mois à partir duquel le rappel s'affiche */
+  };
+
+  var view=document.querySelector('[data-view="membre"]'); if(!view)return;
+  var mem={};
+  var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d);}catch(e){return k in mem?mem[k]:d;}},
+          set:function(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+          del:function(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}};
+  var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function mk(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2);}
+  function ml(k){var p=k.split('-');return MOIS[+p[1]-1]+' '+p[0];}
+  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fcfa(n){return Number(n).toLocaleString('fr-FR')+' FCFA';}
+  var now=new Date(), cur=mk(now);
+  function profil(){return LS.get('fjde-profil',null);}
+  function paiements(){return LS.get('fjde-paiements',[]);}
+  view.querySelectorAll('[data-mois-courant]').forEach(function(e){e.textContent=ml(cur);});
+
+  /* --- Envoi vers WhatsApp (e-mail en secours) --- */
+  function lienEnvoi(titre,lignes){
+    var out=['*'+titre+'*'];lignes.forEach(function(l){if(l[1])out.push(l[0]+' : '+l[1]);});
+    out.push('','Envoyé depuis fjdeci.org');var msg=out.join('\n');
+    return {wa:'https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(msg),
+            mail:'mailto:'+CFG.email+'?subject='+encodeURIComponent(titre)+'&body='+encodeURIComponent(msg.replace(/\*/g,''))};
+  }
+  function envoyer(titre,lignes,box,intro){
+    var l=lienEnvoi(titre,lignes); window.open(l.wa,'_blank');
+    if(box){box.hidden=false;box.innerHTML=(intro||'Votre message s\'ouvre dans WhatsApp&nbsp;: touchez <strong>Envoyer</strong> pour le transmettre.')+' Rien ne s\'ouvre&nbsp;? <a href="'+l.wa+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a> ou <a href="'+l.mail+'">envoyer par e-mail</a>.';}
+  }
+  window.fjdeLienEnvoi=lienEnvoi;
+  function identite(){var p=profil()||{};return [['Nom',p.nom],['Téléphone',p.tel],['N° de membre',p.num],['Entreprise',p.entreprise]];}
+  function exigeProfil(box){
+    if(profil())return true;
+    box.hidden=false;box.innerHTML='Remplissez d\'abord <a href="#m-profil">votre profil</a> (nom et téléphone), pour que la fédération sache qui écrit.';
+    return false;
+  }
+
+  /* --- Profil (sans mot de passe, stocké sur le téléphone) --- */
+  var pf=document.getElementById('mb-profil-form'), oubli=document.getElementById('mp-oubli'), hello=document.getElementById('mb-hello');
+  function majProfil(){
+    var p=profil();
+    ['nom','tel','num','entreprise'].forEach(function(k){pf.elements[k].value=p&&p[k]||'';});
+    oubli.hidden=!p; hello.hidden=!p; if(p)hello.querySelector('strong').textContent=p.nom;
+    majRappel();
+  }
+  pf.addEventListener('submit',function(e){e.preventDefault();if(!pf.checkValidity()){pf.reportValidity();return;}
+    var p={};['nom','tel','num','entreprise'].forEach(function(k){p[k]=pf.elements[k].value.trim();});
+    LS.set('fjde-profil',p);majProfil();var ok=document.getElementById('mp-ok');ok.hidden=false;setTimeout(function(){ok.hidden=true;},4000);});
+  oubli.addEventListener('click',function(){LS.del('fjde-profil');LS.del('fjde-paiements');majProfil();majHist();});
+
+  /* --- Paiement Wave --- */
+  var payF=document.getElementById('mb-pay-form'), sel=document.getElementById('pay-mois');
+  for(var i=-5;i<=6;i++){var d=new Date(now.getFullYear(),now.getMonth()+i,1),k=mk(d),o=document.createElement('option');o.value=k;o.textContent=cap(ml(k));if(k===cur)o.selected=true;sel.appendChild(o);}
+  if(CFG.montant)payF.elements.montant.value=CFG.montant;
+  var wb=document.getElementById('pay-wave'), wc=document.getElementById('pay-copy'), wq=document.getElementById('pay-qr');
+  if(CFG.waveLien){wb.href=CFG.waveLien;wb.hidden=false;}
+  if(CFG.waveNumero){wc.hidden=false;view.querySelectorAll('[data-wave-num-txt]').forEach(function(e){e.innerHTML=' au numéro <strong>'+esc(CFG.waveNumero)+'</strong>';});
+    wc.addEventListener('click',function(){var n=CFG.waveNumero.replace(/\s/g,'');(navigator.clipboard?navigator.clipboard.writeText(n):Promise.reject()).then(function(){wc.textContent='Numéro copié';},function(){wc.textContent=CFG.waveNumero;});});}
+  if(CFG.waveQr){wq.querySelector('img').src=CFG.waveQr;wq.hidden=false;}
+  if(!CFG.waveLien&&!CFG.waveNumero&&!CFG.waveQr)document.getElementById('pay-soon').hidden=false;
+  payF.addEventListener('submit',function(e){e.preventDefault();var box=payF.querySelector('.mb-sent');
+    if(!payF.checkValidity()){payF.reportValidity();return;} if(!exigeProfil(box))return;
+    var f=payF.elements, pmt={mois:f.mois.value,montant:+f.montant.value,ref:f.ref.value.trim(),date:new Date().toISOString()};
+    var h=paiements();h.push(pmt);LS.set('fjde-paiements',h);majHist();majRappel();
+    envoyer('Paiement de cotisation',identite().concat([['Mois',cap(ml(pmt.mois))],['Montant',fcfa(pmt.montant)],['Référence Wave',pmt.ref]]),box,
+      'Merci&nbsp;! Le paiement est ajouté à votre historique. Votre message s\'ouvre dans WhatsApp&nbsp;: touchez <strong>Envoyer</strong> pour prévenir la fédération.');
+    f.ref.value='';});
+
+  /* --- Historique --- */
+  function majHist(){
+    var h=paiements().slice().sort(function(a,b){return a.date<b.date?1:-1;}), ul=document.getElementById('mb-hist');
+    ul.innerHTML=h.map(function(p){var d=new Date(p.date);return '<li><b>'+esc(cap(ml(p.mois)))+'</b><span class="amt">'+esc(fcfa(p.montant))+'</span><small>Signalé le '+d.toLocaleDateString('fr-FR')+(p.ref?' · Réf. '+esc(p.ref):'')+'</small></li>';}).join('');
+    document.getElementById('mb-hist-vide').hidden=h.length>0;
+  }
+
+  /* --- Rappel du mois en cours --- */
+  function majRappel(){
+    var du=paiements().some(function(p){return p.mois===cur;}), show=!!profil()&&!du&&now.getDate()>=CFG.rappelDes;
+    document.getElementById('mb-alert').hidden=!show;
+    var dot=document.querySelector('#btn-member .dot');if(dot)dot.hidden=!show;
+  }
+
+  /* --- Messages et carte de membre --- */
+  var msgF=document.getElementById('mb-msg-form');
+  msgF.addEventListener('submit',function(e){e.preventDefault();var box=msgF.querySelector('.mb-sent');if(!msgF.checkValidity()){msgF.reportValidity();return;}if(!exigeProfil(box))return;
+    var f=msgF.elements;envoyer(f.type.value+' : '+f.sujet.value.trim(),identite().concat([['Message',f.message.value.trim()]]),box);msgF.reset();});
+  var carF=document.getElementById('mb-carte-form');
+  carF.addEventListener('submit',function(e){e.preventDefault();var box=carF.querySelector('.mb-sent');if(!carF.checkValidity()){carF.reportValidity();return;}if(!exigeProfil(box))return;
+    var f=carF.elements;envoyer('Demande de carte de membre',identite().concat([['Demande',f.type.value],['Ville et commune',f.commune.value.trim()],['Précision',f.note.value.trim()]]),box,
+      'Votre demande s\'ouvre dans WhatsApp&nbsp;: touchez <strong>Envoyer</strong>, puis ajoutez une photo d\'identité dans la discussion.');});
+
+  /* --- Installation de l'application --- */
+  var deferred=null, ua=navigator.userAgent;
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/android/i.test(ua);
+  function standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+  function majInstall(){
+    var st=standalone()?'installed':deferred?'prompt':isIOS?'ios':isAndroid?'android':'desktop';
+    view.querySelectorAll('[data-inst]').forEach(function(b){b.hidden=b.dataset.inst!==st;});
+    if(st==='desktop'&&deferred)view.querySelector('[data-inst="prompt"]').hidden=false;
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;majInstall();});
+  window.addEventListener('appinstalled',function(){deferred=null;majInstall();});
+  document.getElementById('mi-btn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;majInstall();});});
+
+  /* --- Formulaires d'adhésion et de contact : envoi réel vers WhatsApp --- */
+  var adh=document.getElementById('adh-form');
+  if(adh)adh.addEventListener('submit',function(){if(!adh.checkValidity())return;var f=adh.elements;
+    var l=lienEnvoi('Demande d\'adhésion',[['Nom',f.nom.value],['Téléphone',f.tel.value],['E-mail',f.mail.value],['Ville',f.ville.value],['Entreprise',f.entreprise.value],['Secteur',f.secteur.value],['Stade',f.stade.value],['Activité',f.description&&f.description.value]]);
+    window.open(l.wa,'_blank');var s=document.querySelector('#adh-done .mb-sent-alt');if(s)s.innerHTML='Rien ne s\'ouvre&nbsp;? <a href="'+l.wa+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a> ou <a href="'+l.mail+'">envoyer par e-mail</a>.';});
+  var ct=document.getElementById('ct-form');
+  if(ct)ct.addEventListener('submit',function(){if(!ct.checkValidity())return;
+    var l=lienEnvoi('Contact : '+document.getElementById('c-obj').value,[['Nom',document.getElementById('c-nom').value],['E-mail ou téléphone',document.getElementById('c-mail').value],['Message',document.getElementById('c-msg').value]]);
+    window.open(l.wa,'_blank');var s=document.querySelector('#ct-ok .mb-sent-alt');if(s)s.innerHTML='Rien ne s\'ouvre&nbsp;? <a href="'+l.wa+'" target="_blank" rel="noopener">Ouvrir WhatsApp</a> ou <a href="'+l.mail+'">envoyer par e-mail</a>.';});
+
+  majProfil();majHist();majInstall();
+
+  /* --- Application : service worker, ouverture sur l'espace membre --- */
+  if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+})();
 </script>
 
 </html>

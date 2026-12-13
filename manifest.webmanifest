@@ -1,0 +1,23 @@
+{
+  "name": "FJDE-CI · Espace membre",
+  "short_name": "FJDE-CI",
+  "description": "L'application de la Fédération des Jeunes Dames Entrepreneures de Côte d'Ivoire : actualités, cotisation et échanges avec la fédération.",
+  "lang": "fr",
+  "id": "./?source=app",
+  "start_url": "./?source=app#membre",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF8F4",
+  "theme_color": "#4D096C",
+  "icons": [
+    { "src": "img/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Payer ma cotisation", "url": "./?source=app#m-payer", "icons": [{ "src": "img/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Écrire à la fédération", "url": "./?source=app#m-messages", "icons": [{ "src": "img/app-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Actualités", "url": "./?source=app#actualites", "icons": [{ "src": "img/app-icon-192.png", "sizes": "192x192" }] }
+  ]
+}
